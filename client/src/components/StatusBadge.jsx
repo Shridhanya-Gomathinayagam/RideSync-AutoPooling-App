@@ -1,19 +1,20 @@
-const STATUS_STYLES = {
-  OPEN: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  FULL: 'bg-amber-50 text-amber-700 border-amber-200',
-  CLOSED: 'bg-slate-100 text-slate-700 border-slate-200',
-  CANCELLED: 'bg-rose-50 text-rose-700 border-rose-200',
-  COMPLETED: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-  PENDING: 'bg-amber-50 text-amber-700 border-amber-200',
-  ACCEPTED: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-  REJECTED: 'bg-rose-50 text-rose-700 border-rose-200',
+const STATUS_BG = {
+  OPEN: '#D6F56B',
+  ACCEPTED: '#D6F56B',
+  FULL: '#C5C2B8',
+  CLOSED: '#C5C2B8',
+  PENDING: '#FFE866',
+  CANCELLED: '#F4C3D4',
+  REJECTED: '#F4C3D4',
+  COMPLETED: '#A5D8FF',
 };
 
 export default function StatusBadge({ status, label }) {
-  const style = STATUS_STYLES[status] || STATUS_STYLES.CLOSED;
+  const backgroundColor = STATUS_BG[status] || '#C5C2B8';
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${style}`}
+      style={{ backgroundColor }}
+      className="inline-flex items-center rounded-full border-2 border-[#1A1A1A] px-3 py-0.5 text-xs font-extrabold text-[#1A1A1A]"
     >
       {label || status}
     </span>

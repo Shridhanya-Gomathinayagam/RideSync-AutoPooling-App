@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useParams, useNavigate } from 'react-router-dom';
 import { AlertCircle, ArrowLeft, Loader2 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import RideForm from '../components/RideForm';
+import { COLORS } from '../components/BrandGraphics';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 
@@ -48,20 +49,34 @@ export default function EditRidePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F6F6F8]">
       <Navbar />
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-5">
-        <Link
-          to={`/rides/${id}`}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Ride Details</span>
-        </Link>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+        <div>
+          <Link
+            to={`/rides/${id}`}
+            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C5CFC] hover:underline mb-2"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Ride Details</span>
+          </Link>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A]">Edit Ride</h1>
+            <span
+              style={{ backgroundColor: COLORS.warmYellow }}
+              className="px-3 py-1 rounded-full text-xs font-extrabold border-2 border-[#1A1A1A]"
+            >
+              Updating Existing Pool
+            </span>
+          </div>
+          <p className="text-sm text-[#1A1A1A]/70 mt-1">
+            Update route, departure time, capacity, or estimated fare.
+          </p>
+        </div>
 
         {loading && (
-          <div className="py-12 flex items-center justify-center gap-2 text-slate-500">
-            <Loader2 className="w-5 h-5 animate-spin text-indigo-600" />
+          <div className="py-12 flex items-center justify-center gap-2 text-[#1A1A1A]/70 font-bold">
+            <Loader2 className="w-5 h-5 animate-spin text-[#7C5CFC]" />
             <span>Loading ride...</span>
           </div>
         )}
@@ -69,7 +84,7 @@ export default function EditRidePage() {
         {error && (
           <div
             role="alert"
-            className="flex items-center gap-2 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700"
+            className="flex items-center gap-2.5 rounded-2xl bg-[#F4C3D4] border-2 border-[#1A1A1A] px-4 py-3 text-sm font-bold text-[#1A1A1A]"
           >
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
@@ -77,18 +92,12 @@ export default function EditRidePage() {
         )}
 
         {!loading && !error && ride && (
-          <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
-            <h1 className="text-xl font-bold text-slate-900 mb-1">Edit Ride</h1>
-            <p className="text-sm text-slate-500 mb-6">
-              Update route, departure time, capacity, or estimated fare.
-            </p>
-            <RideForm
-              initialRide={ride}
-              minSeatsAllowed={ride.seatsBooked || 1}
-              submitLabel="Save Changes"
-              onSubmit={handleUpdate}
-            />
-          </div>
+          <RideForm
+            initialRide={ride}
+            minSeatsAllowed={ride.seatsBooked || 1}
+            submitLabel="Save Changes"
+            onSubmit={handleUpdate}
+          />
         )}
       </main>
     </div>

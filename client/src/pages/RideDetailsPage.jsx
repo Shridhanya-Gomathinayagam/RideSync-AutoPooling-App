@@ -3,20 +3,18 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeft,
-  Calendar,
   CheckCircle2,
-  Edit,
-  IndianRupee,
+  Edit3,
   Loader2,
-  MapPin,
-  Phone,
   Send,
-  User,
+  Trash2,
+  UserCheck,
   Users,
   XCircle,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import StatusBadge from '../components/StatusBadge';
+import { COLORS, RouteVisualizer } from '../components/BrandGraphics';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 
@@ -99,7 +97,11 @@ export default function RideDetailsPage() {
     setError('');
     setSuccess('');
 
-    if (!joinForm.pickupLocation.trim() || !joinForm.dropLocation.trim() || !joinForm.preferredBoardingAt) {
+    if (
+      !joinForm.pickupLocation.trim() ||
+      !joinForm.dropLocation.trim() ||
+      !joinForm.preferredBoardingAt
+    ) {
       setError('Pickup location, drop-off location, and preferred boarding time are required.');
       return;
     }
@@ -147,21 +149,28 @@ export default function RideDetailsPage() {
     (!myRequest || !['PENDING', 'ACCEPTED'].includes(myRequest.status));
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F6F6F8]">
       <Navbar />
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-5">
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back</span>
-        </button>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => navigate(-1)}
+            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C5CFC] hover:underline cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back</span>
+          </button>
+          {ride && (
+            <code className="px-2.5 py-1 rounded-lg bg-white border border-[#1A1A1A] text-xs font-extrabold">
+              Ride ID: {ride._id}
+            </code>
+          )}
+        </div>
 
         {loading && (
-          <div className="py-12 flex items-center justify-center gap-2 text-slate-500">
-            <Loader2 className="w-5 h-5 animate-spin text-indigo-600" />
+          <div className="py-12 flex items-center justify-center gap-2 text-[#1A1A1A]/70 font-bold">
+            <Loader2 className="w-5 h-5 animate-spin text-[#7C5CFC]" />
             <span>Loading ride details...</span>
           </div>
         )}
@@ -169,7 +178,7 @@ export default function RideDetailsPage() {
         {error && (
           <div
             role="alert"
-            className="flex items-center gap-2 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700"
+            className="flex items-center gap-2.5 rounded-2xl bg-[#F4C3D4] border-2 border-[#1A1A1A] px-4 py-3 text-sm font-bold text-[#1A1A1A]"
           >
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
@@ -177,96 +186,108 @@ export default function RideDetailsPage() {
         )}
 
         {success && (
-          <div className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-700">
+          <div
+            style={{ backgroundColor: COLORS.neonLime }}
+            className="flex items-center gap-2.5 rounded-2xl border-2 border-[#1A1A1A] px-4 py-3 text-sm font-bold text-[#1A1A1A]"
+          >
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{success}</span>
           </div>
         )}
 
         {!loading && ride && (
-          <>
-            <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm space-y-6">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div>
-                  <span className="text-xs font-mono text-slate-400">Ride ID: {ride._id}</span>
-                  <h1 className="mt-1 text-xl sm:text-2xl font-bold text-slate-900 flex items-center gap-2 flex-wrap">
-                    <MapPin className="w-5 h-5 text-indigo-600 shrink-0" />
-                    <span>{ride.pickupLocation}</span>
-                    <span className="text-slate-400">→</span>
-                    <span>{ride.dropLocation}</span>
-                  </h1>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div className="lg:col-span-7 space-y-6">
+              <div className="bg-white rounded-3xl border-2 border-[#1A1A1A] p-6 sm:p-8 shadow-[5px_5px_0px_#1A1A1A] space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="px-3 py-1 rounded-xl text-xs font-extrabold bg-[#1A1A1A] text-white font-mono">
+                      #{ride._id?.slice(-6).toUpperCase()}
+                    </span>
+                    <StatusBadge status={ride.status} />
+                  </div>
+                  <div
+                    style={{ backgroundColor: COLORS.warmYellow }}
+                    className="px-4 py-1.5 rounded-xl border-2 border-[#1A1A1A] font-extrabold text-sm text-[#1A1A1A]"
+                  >
+                    ₹{ride.farePerPerson}/person · ₹{ride.totalFare} total
+                  </div>
                 </div>
-                <StatusBadge status={ride.status} />
-              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-                <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-center gap-3">
-                  <Calendar className="w-5 h-5 text-indigo-600 shrink-0" />
-                  <div>
-                    <div className="text-xs text-slate-500">Departure</div>
-                    <div className="font-semibold text-slate-900">
+                <div
+                  className="rounded-2xl border-2 border-[#1A1A1A] p-5 text-white"
+                  style={{ backgroundColor: COLORS.deepIndigo }}
+                >
+                  <RouteVisualizer
+                    pickup={ride.pickupLocation}
+                    destination={ride.dropLocation}
+                    dark
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-4 rounded-2xl bg-[#F6F6F8] border border-[#C5C2B8]">
+                    <p className="text-[11px] font-extrabold uppercase text-[#1A1A1A]/60">
+                      Departure Date & Time
+                    </p>
+                    <p className="text-sm font-extrabold text-[#1A1A1A] mt-1">
                       {new Date(ride.departureAt).toLocaleString()}
-                    </div>
+                    </p>
                   </div>
-                </div>
 
-                <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-center gap-3">
-                  <Phone className="w-5 h-5 text-indigo-600 shrink-0" />
-                  <div>
-                    <div className="text-xs text-slate-500">Auto & Driver Contact</div>
-                    <div className="font-semibold text-slate-900">
+                  <div className="p-4 rounded-2xl bg-[#F6F6F8] border border-[#C5C2B8]">
+                    <p className="text-[11px] font-extrabold uppercase text-[#1A1A1A]/60">
+                      Auto & Driver Contact
+                    </p>
+                    <p className="text-sm font-extrabold text-[#1A1A1A] mt-1">
                       {ride.autoName} · {ride.autoPhone}
-                    </div>
+                    </p>
                   </div>
-                </div>
 
-                <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-center gap-3">
-                  <Users className="w-5 h-5 text-indigo-600 shrink-0" />
-                  <div>
-                    <div className="text-xs text-slate-500">Seats</div>
-                    <div className="font-semibold text-slate-900">
+                  <div className="p-4 rounded-2xl bg-[#F6F6F8] border border-[#C5C2B8]">
+                    <p className="text-[11px] font-extrabold uppercase text-[#1A1A1A]/60">
+                      Ride Creator (Host)
+                    </p>
+                    <p className="text-sm font-extrabold text-[#1A1A1A] mt-1">
+                      {ride.createdBy?.name} ({ride.createdBy?.studentId})
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-[#F6F6F8] border border-[#C5C2B8]">
+                    <p className="text-[11px] font-extrabold uppercase text-[#1A1A1A]/60">
+                      Seat Breakdown
+                    </p>
+                    <p className="text-sm font-extrabold text-[#7C5CFC] mt-1">
                       {ride.seatsBooked} booked / {ride.totalSeats} total ({ride.availableSeats}{' '}
                       available)
-                    </div>
+                    </p>
                   </div>
                 </div>
 
-                <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 flex items-center gap-3">
-                  <IndianRupee className="w-5 h-5 text-indigo-600 shrink-0" />
-                  <div>
-                    <div className="text-xs text-slate-500">Estimated Fare</div>
-                    <div className="font-semibold text-slate-900">
-                      ₹{ride.farePerPerson}/person (₹{ride.totalFare} total)
-                    </div>
+                {ride.notes && (
+                  <div className="p-4 rounded-2xl bg-[#A5D8FF]/35 border-2 border-[#1A1A1A]">
+                    <p className="text-xs font-extrabold uppercase text-[#1A1A1A] mb-1">Notes</p>
+                    <p className="text-sm text-[#1A1A1A]/85">{ride.notes}</p>
                   </div>
-                </div>
-              </div>
-
-              <div className="rounded-xl border border-slate-200 p-4 flex items-center gap-3 text-sm">
-                <User className="w-5 h-5 text-slate-400 shrink-0" />
-                <div>
-                  <div className="text-xs text-slate-500">Ride Creator</div>
-                  <div className="font-semibold text-slate-900">
-                    {ride.createdBy?.name} ({ride.createdBy?.studentId})
-                  </div>
-                </div>
+                )}
               </div>
 
               {ride.acceptedPassengers?.length > 0 && (
-                <div className="space-y-2">
-                  <h2 className="text-sm font-semibold text-slate-800">
-                    Accepted Passengers ({ride.acceptedPassengers.length})
+                <div className="bg-white rounded-3xl border-2 border-[#1A1A1A] p-6 shadow-[4px_4px_0px_#1A1A1A] space-y-3">
+                  <h2 className="text-lg font-extrabold text-[#1A1A1A] flex items-center gap-2">
+                    <Users className="w-5 h-5 text-[#7C5CFC]" />
+                    <span>Accepted Passengers ({ride.acceptedPassengers.length})</span>
                   </h2>
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     {ride.acceptedPassengers.map((p) => (
                       <div
                         key={p._id}
-                        className="rounded-xl bg-slate-50 border border-slate-200 px-4 py-2.5 text-sm flex flex-wrap justify-between gap-2"
+                        className="p-3.5 rounded-2xl bg-[#F6F6F8] border-2 border-[#1A1A1A] flex flex-wrap items-center justify-between gap-2 text-sm"
                       >
-                        <span className="font-medium text-slate-900">
+                        <span className="font-extrabold text-[#1A1A1A]">
                           {p.student?.name} ({p.student?.studentId})
                         </span>
-                        <span className="text-slate-600 text-xs">
+                        <span className="text-xs font-bold text-[#7C5CFC]">
                           {p.pickupLocation} → {p.dropLocation}
                         </span>
                       </div>
@@ -274,89 +295,112 @@ export default function RideDetailsPage() {
                   </div>
                 </div>
               )}
-
-              {ride.notes && (
-                <div className="rounded-xl bg-slate-50 border border-slate-200 p-4 text-sm">
-                  <div className="text-xs font-medium text-slate-500 mb-1">Notes</div>
-                  <p className="text-slate-700">{ride.notes}</p>
-                </div>
-              )}
-
-              {isCreator && (
-                <div className="pt-4 border-t border-slate-100 flex flex-wrap gap-3">
-                  <Link
-                    to={`/rides/${ride._id}/requests`}
-                    className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition"
-                  >
-                    <Users className="w-4 h-4" />
-                    <span>Manage Requests</span>
-                  </Link>
-                  {canModify && (
-                    <>
-                      <Link
-                        to={`/rides/${ride._id}/edit`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition"
-                      >
-                        <Edit className="w-4 h-4" />
-                        <span>Edit Ride</span>
-                      </Link>
-                      <button
-                        type="button"
-                        disabled={cancelling}
-                        onClick={handleCancel}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50 transition"
-                      >
-                        <XCircle className="w-4 h-4" />
-                        <span>{cancelling ? 'Cancelling...' : 'Cancel Ride'}</span>
-                      </button>
-                    </>
-                  )}
-                </div>
-              )}
             </div>
 
-            {!isCreator && myRequest?.status === 'PENDING' && (
-              <div className="rounded-2xl bg-amber-50 border border-amber-200 p-5 flex flex-wrap items-center justify-between gap-4">
-                <div className="text-sm text-amber-900">
-                  <div className="font-semibold">Join Request Pending</div>
-                  <p className="text-xs text-amber-800 mt-0.5">
+            <div className="lg:col-span-5 space-y-6">
+              {isCreator && (
+                <div className="bg-white rounded-3xl border-2 border-[#1A1A1A] p-6 shadow-[5px_5px_0px_#1A1A1A] space-y-4">
+                  <span
+                    style={{ backgroundColor: COLORS.skyBlue }}
+                    className="inline-block px-3 py-1 rounded-full text-xs font-extrabold border border-[#1A1A1A]"
+                  >
+                    Host Control Center
+                  </span>
+                  <h2 className="text-xl font-extrabold text-[#1A1A1A]">Manage Your Auto Pool</h2>
+                  <div className="space-y-3 pt-1">
+                    <Link
+                      to={`/rides/${ride._id}/requests`}
+                      style={{ backgroundColor: COLORS.neonLime }}
+                      className="w-full py-3.5 px-4 rounded-xl font-extrabold text-sm text-[#1A1A1A] border-2 border-[#1A1A1A] shadow-[3px_3px_0px_#1A1A1A] flex items-center justify-center gap-2"
+                    >
+                      <UserCheck className="w-4 h-4" />
+                      <span>Manage Requests</span>
+                    </Link>
+
+                    {canModify && (
+                      <>
+                        <Link
+                          to={`/rides/${ride._id}/edit`}
+                          style={{ backgroundColor: COLORS.vibrantPurple }}
+                          className="w-full py-3 px-4 rounded-xl font-extrabold text-sm text-white border-2 border-[#1A1A1A] flex items-center justify-center gap-2"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                          <span>Edit Ride</span>
+                        </Link>
+                        <button
+                          type="button"
+                          disabled={cancelling}
+                          onClick={handleCancel}
+                          className="w-full py-3 px-4 rounded-xl font-extrabold text-sm text-[#1A1A1A] bg-[#F4C3D4] border-2 border-[#1A1A1A] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                          <span>{cancelling ? 'Cancelling...' : 'Cancel Ride'}</span>
+                        </button>
+                      </>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {!isCreator && myRequest?.status === 'PENDING' && (
+                <div className="bg-white rounded-3xl border-2 border-[#1A1A1A] p-6 shadow-[5px_5px_0px_#1A1A1A] space-y-4">
+                  <span
+                    style={{ backgroundColor: COLORS.warmYellow }}
+                    className="inline-block px-3 py-1 rounded-full text-xs font-extrabold border border-[#1A1A1A]"
+                  >
+                    Join Request Pending
+                  </span>
+                  <h2 className="text-xl font-extrabold text-[#1A1A1A]">
+                    Waiting for {ride.createdBy?.name}
+                  </h2>
+                  <p className="text-xs font-semibold text-[#1A1A1A]/75">
+                    Your stops: {myRequest.pickupLocation} → {myRequest.dropLocation}
+                  </p>
+                  <button
+                    type="button"
+                    disabled={withdrawing}
+                    onClick={handleWithdraw}
+                    className="w-full py-3 rounded-xl font-extrabold text-xs text-[#1A1A1A] bg-[#F4C3D4] border-2 border-[#1A1A1A] flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                  >
+                    <XCircle className="w-4 h-4" />
+                    <span>{withdrawing ? 'Withdrawing...' : 'Withdraw Request'}</span>
+                  </button>
+                </div>
+              )}
+
+              {!isCreator && myRequest?.status === 'ACCEPTED' && (
+                <div
+                  style={{ backgroundColor: COLORS.neonLime }}
+                  className="rounded-3xl border-2 border-[#1A1A1A] p-6 shadow-[5px_5px_0px_#1A1A1A] space-y-1.5"
+                >
+                  <div className="font-extrabold text-lg text-[#1A1A1A]">
+                    You are confirmed on this ride!
+                  </div>
+                  <p className="text-xs font-semibold text-[#1A1A1A]/85">
                     Your stops: {myRequest.pickupLocation} → {myRequest.dropLocation}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  disabled={withdrawing}
-                  onClick={handleWithdraw}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-rose-300 bg-white px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-50 transition"
-                >
-                  <XCircle className="w-4 h-4" />
-                  <span>{withdrawing ? 'Withdrawing...' : 'Withdraw Request'}</span>
-                </button>
-              </div>
-            )}
+              )}
 
-            {!isCreator && myRequest?.status === 'ACCEPTED' && (
-              <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-5 text-sm text-emerald-900">
-                <div className="font-semibold">You are confirmed on this ride!</div>
-                <p className="text-xs text-emerald-800 mt-0.5">
-                  Your stops: {myRequest.pickupLocation} → {myRequest.dropLocation}
-                </p>
-              </div>
-            )}
-
-            {canRequestJoin && (
-              <div className="rounded-2xl bg-white border border-slate-200 p-6 shadow-sm">
-                <h2 className="text-lg font-bold text-slate-900">Request to Join This Ride</h2>
-                <p className="text-xs text-slate-500 mt-0.5 mb-4">
-                  Specify your pickup/drop-off points so the creator can confirm route compatibility.
-                </p>
-                <form onSubmit={handleJoinSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {canRequestJoin && (
+                <div className="bg-white rounded-3xl border-2 border-[#1A1A1A] p-6 shadow-[5px_5px_0px_#1A1A1A]">
+                  <span
+                    style={{ backgroundColor: COLORS.neonLime }}
+                    className="inline-block px-3 py-1 rounded-full text-xs font-extrabold border border-[#1A1A1A] mb-3"
+                  >
+                    {ride.availableSeats} Seat{ride.availableSeats > 1 ? 's' : ''} Left · ₹
+                    {ride.farePerPerson}/person
+                  </span>
+                  <h2 className="text-xl font-extrabold text-[#1A1A1A] mb-1">
+                    Request to Join This Ride
+                  </h2>
+                  <p className="text-xs text-[#1A1A1A]/70 mb-4">
+                    Specify your pickup/drop-off points so the creator can confirm route
+                    compatibility.
+                  </p>
+                  <form onSubmit={handleJoinSubmit} className="space-y-4">
                     <div>
-                      <label
-                        htmlFor="joinPickup"
-                        className="block text-sm font-medium text-slate-700 mb-1"
-                      >
+                      <label htmlFor="joinPickup" className="block text-xs font-extrabold uppercase mb-1">
                         Your Pickup Location
                       </label>
                       <input
@@ -366,14 +410,11 @@ export default function RideDetailsPage() {
                         onChange={(e) =>
                           setJoinForm((p) => ({ ...p, pickupLocation: e.target.value }))
                         }
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label
-                        htmlFor="joinDrop"
-                        className="block text-sm font-medium text-slate-700 mb-1"
-                      >
+                      <label htmlFor="joinDrop" className="block text-xs font-extrabold uppercase mb-1">
                         Your Drop-off Location
                       </label>
                       <input
@@ -383,16 +424,13 @@ export default function RideDetailsPage() {
                         onChange={(e) =>
                           setJoinForm((p) => ({ ...p, dropLocation: e.target.value }))
                         }
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
                       />
                     </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label
                         htmlFor="preferredBoardingAt"
-                        className="block text-sm font-medium text-slate-700 mb-1"
+                        className="block text-xs font-extrabold uppercase mb-1"
                       >
                         Preferred Boarding Time
                       </label>
@@ -403,14 +441,11 @@ export default function RideDetailsPage() {
                         onChange={(e) =>
                           setJoinForm((p) => ({ ...p, preferredBoardingAt: e.target.value }))
                         }
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
                       />
                     </div>
                     <div>
-                      <label
-                        htmlFor="joinMessage"
-                        className="block text-sm font-medium text-slate-700 mb-1"
-                      >
+                      <label htmlFor="joinMessage" className="block text-xs font-extrabold uppercase mb-1">
                         Message (Optional)
                       </label>
                       <input
@@ -420,32 +455,33 @@ export default function RideDetailsPage() {
                         value={joinForm.message}
                         onChange={(e) => setJoinForm((p) => ({ ...p, message: e.target.value }))}
                         placeholder="Waiting near hostel gate"
-                        className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
                       />
                     </div>
-                  </div>
 
-                  <button
-                    type="submit"
-                    disabled={joinSubmitting}
-                    className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 transition"
-                  >
-                    <Send className="w-4 h-4" />
-                    <span>{joinSubmitting ? 'Submitting...' : 'Submit Join Request'}</span>
-                  </button>
-                </form>
-              </div>
-            )}
-
-            {!isCreator &&
-              !['PENDING', 'ACCEPTED'].includes(myRequest?.status) &&
-              (ride.status !== 'OPEN' || ride.availableSeats <= 0) && (
-                <div className="rounded-2xl bg-slate-100 border border-slate-200 p-4 text-sm text-slate-600">
-                  This ride is currently <strong>{ride.status}</strong> and is not accepting new
-                  join requests.
+                    <button
+                      type="submit"
+                      disabled={joinSubmitting}
+                      style={{ backgroundColor: COLORS.neonLime }}
+                      className="w-full py-3.5 rounded-xl font-extrabold text-sm text-[#1A1A1A] border-2 border-[#1A1A1A] shadow-[3px_3px_0px_#1A1A1A] flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+                    >
+                      <Send className="w-4 h-4" />
+                      <span>{joinSubmitting ? 'Submitting...' : 'Submit Join Request'}</span>
+                    </button>
+                  </form>
                 </div>
               )}
-          </>
+
+              {!isCreator &&
+                !['PENDING', 'ACCEPTED'].includes(myRequest?.status) &&
+                (ride.status !== 'OPEN' || ride.availableSeats <= 0) && (
+                  <div className="rounded-3xl bg-white border-2 border-[#1A1A1A] p-6 shadow-[4px_4px_0px_#1A1A1A] text-sm font-semibold text-[#1A1A1A]/80">
+                    This ride is currently <strong>{ride.status}</strong> and is not accepting new
+                    join requests.
+                  </div>
+                )}
+            </div>
+          </div>
         )}
       </main>
     </div>

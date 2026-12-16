@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-export const TOKEN_STORAGE_KEY = 'autopool_token';
+export const TOKEN_STORAGE_KEY = 'ridesync_token';
 
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',

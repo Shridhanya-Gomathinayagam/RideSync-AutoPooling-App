@@ -37,7 +37,7 @@ const PORT = process.env.PORT || 5000;
 if (require.main === module) {
   connectDB().then(() => {
     app.listen(PORT, () => {
-      console.log(`AutoPool server running on port ${PORT}`);
+      console.log(`RideSync server running on port ${PORT}`);
     });
   });
 }

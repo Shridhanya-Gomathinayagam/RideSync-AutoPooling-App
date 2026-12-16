@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { AlertCircle, Loader2 } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
+import { COLORS, RouteVisualizer } from './BrandGraphics';
 
 const toLocalInputParts = (isoDate) => {
   if (!isoDate) return { travelDate: '', departureTime: '' };
@@ -100,200 +101,264 @@ export default function RideForm({
     }
   };
 
-  const seatsNum = Number(form.totalSeats) || 1;
+  const seatsNum = Math.max(1, Number(form.totalSeats) || 1);
   const fareNum = Number(form.totalFare) || 0;
   const bookedSeats = initialRide?.seatsBooked || 1;
+  const openSeats = Math.max(0, seatsNum - bookedSeats);
   const estPerPerson = bookedSeats > 0 ? (fareNum / bookedSeats).toFixed(2) : '0.00';
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
-      {apiError && (
-        <div
-          role="alert"
-          className="flex items-start gap-2 rounded-lg bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-sm text-rose-700"
-        >
-          <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-          <span>{apiError}</span>
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="pickupLocation" className="block text-sm font-medium text-slate-700 mb-1">
-            Main Pickup Location
-          </label>
-          <input
-            id="pickupLocation"
-            name="pickupLocation"
-            type="text"
-            value={form.pickupLocation}
-            onChange={handleChange}
-            placeholder="Main Campus Gate"
-            className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-          />
-          {errors.pickupLocation && (
-            <p className="mt-1 text-xs text-rose-600">{errors.pickupLocation}</p>
-          )}
-        </div>
-
-        <div>
-          <label htmlFor="dropLocation" className="block text-sm font-medium text-slate-700 mb-1">
-            Main Destination
-          </label>
-          <input
-            id="dropLocation"
-            name="dropLocation"
-            type="text"
-            value={form.dropLocation}
-            onChange={handleChange}
-            placeholder="Central Railway Station"
-            className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-          />
-          {errors.dropLocation && (
-            <p className="mt-1 text-xs text-rose-600">{errors.dropLocation}</p>
-          )}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="travelDate" className="block text-sm font-medium text-slate-700 mb-1">
-            Travel Date
-          </label>
-          <input
-            id="travelDate"
-            name="travelDate"
-            type="date"
-            value={form.travelDate}
-            onChange={handleChange}
-            className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-          />
-          {errors.travelDate && <p className="mt-1 text-xs text-rose-600">{errors.travelDate}</p>}
-        </div>
-
-        <div>
-          <label htmlFor="departureTime" className="block text-sm font-medium text-slate-700 mb-1">
-            Departure Time
-          </label>
-          <input
-            id="departureTime"
-            name="departureTime"
-            type="time"
-            value={form.departureTime}
-            onChange={handleChange}
-            className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-          />
-          {errors.departureTime && (
-            <p className="mt-1 text-xs text-rose-600">{errors.departureTime}</p>
-          )}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="autoName" className="block text-sm font-medium text-slate-700 mb-1">
-            Auto / Driver Name
-          </label>
-          <input
-            id="autoName"
-            name="autoName"
-            type="text"
-            value={form.autoName}
-            onChange={handleChange}
-            placeholder="Ramesh Auto"
-            className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-          />
-          {errors.autoName && <p className="mt-1 text-xs text-rose-600">{errors.autoName}</p>}
-        </div>
-
-        <div>
-          <label htmlFor="autoPhone" className="block text-sm font-medium text-slate-700 mb-1">
-            Auto / Driver Phone
-          </label>
-          <input
-            id="autoPhone"
-            name="autoPhone"
-            type="tel"
-            value={form.autoPhone}
-            onChange={handleChange}
-            placeholder="9123456780"
-            className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-          />
-          {errors.autoPhone && <p className="mt-1 text-xs text-rose-600">{errors.autoPhone}</p>}
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div>
-          <label htmlFor="totalSeats" className="block text-sm font-medium text-slate-700 mb-1">
-            Total Seat Capacity (includes you)
-          </label>
-          <input
-            id="totalSeats"
-            name="totalSeats"
-            type="number"
-            min={minSeatsAllowed}
-            max={20}
-            value={form.totalSeats}
-            onChange={handleChange}
-            className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-          />
-          {errors.totalSeats && <p className="mt-1 text-xs text-rose-600">{errors.totalSeats}</p>}
-        </div>
-
-        <div>
-          <label htmlFor="totalFare" className="block text-sm font-medium text-slate-700 mb-1">
-            Estimated Total Fare (₹)
-          </label>
-          <input
-            id="totalFare"
-            name="totalFare"
-            type="number"
-            min={0}
-            step="1"
-            value={form.totalFare}
-            onChange={handleChange}
-            placeholder="150"
-            className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-          />
-          {errors.totalFare && <p className="mt-1 text-xs text-rose-600">{errors.totalFare}</p>}
-        </div>
-      </div>
-
-      <div>
-        <label htmlFor="notes" className="block text-sm font-medium text-slate-700 mb-1">
-          Optional Notes
-        </label>
-        <textarea
-          id="notes"
-          name="notes"
-          rows={3}
-          maxLength={500}
-          value={form.notes}
-          onChange={handleChange}
-          placeholder="Pickup landmark, luggage info, etc."
-          className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
-        />
-      </div>
-
-      <div className="rounded-lg bg-slate-50 border border-slate-200 px-4 py-3 text-xs text-slate-600 flex flex-wrap justify-between gap-2">
-        <span>
-          Booked seats: <strong>{bookedSeats}</strong> / {seatsNum} (
-          <strong>{Math.max(0, seatsNum - bookedSeats)}</strong> available)
-        </span>
-        <span>
-          Current estimate: <strong>₹{estPerPerson}/person</strong>
-        </span>
-      </div>
-
-      <button
-        type="submit"
-        disabled={submitting}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 transition"
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <form
+        onSubmit={handleSubmit}
+        noValidate
+        className="lg:col-span-7 bg-white rounded-3xl border-2 border-[#1A1A1A] p-6 sm:p-8 shadow-[4px_4px_0px_#1A1A1A] space-y-5"
       >
-        {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
-        <span>{submitting ? 'Saving...' : submitLabel}</span>
-      </button>
-    </form>
+        {apiError && (
+          <div
+            role="alert"
+            className="flex items-start gap-2.5 rounded-2xl bg-[#F4C3D4] border-2 border-[#1A1A1A] px-4 py-3 text-xs font-bold text-[#1A1A1A]"
+          >
+            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+            <span>{apiError}</span>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label htmlFor="pickupLocation" className="block text-xs font-extrabold uppercase mb-1.5">
+              Main Pickup Location
+            </label>
+            <input
+              id="pickupLocation"
+              name="pickupLocation"
+              type="text"
+              value={form.pickupLocation}
+              onChange={handleChange}
+              placeholder="Main Campus Gate"
+              className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
+            />
+            {errors.pickupLocation && (
+              <p className="mt-1 text-xs font-bold text-red-600">{errors.pickupLocation}</p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="dropLocation" className="block text-xs font-extrabold uppercase mb-1.5">
+              Main Destination
+            </label>
+            <input
+              id="dropLocation"
+              name="dropLocation"
+              type="text"
+              value={form.dropLocation}
+              onChange={handleChange}
+              placeholder="Central Railway Station"
+              className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
+            />
+            {errors.dropLocation && (
+              <p className="mt-1 text-xs font-bold text-red-600">{errors.dropLocation}</p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="travelDate" className="block text-xs font-extrabold uppercase mb-1.5">
+              Travel Date
+            </label>
+            <input
+              id="travelDate"
+              name="travelDate"
+              type="date"
+              value={form.travelDate}
+              onChange={handleChange}
+              className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
+            />
+            {errors.travelDate && (
+              <p className="mt-1 text-xs font-bold text-red-600">{errors.travelDate}</p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="departureTime" className="block text-xs font-extrabold uppercase mb-1.5">
+              Departure Time
+            </label>
+            <input
+              id="departureTime"
+              name="departureTime"
+              type="time"
+              value={form.departureTime}
+              onChange={handleChange}
+              className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
+            />
+            {errors.departureTime && (
+              <p className="mt-1 text-xs font-bold text-red-600">{errors.departureTime}</p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="autoName" className="block text-xs font-extrabold uppercase mb-1.5">
+              Auto / Driver Name
+            </label>
+            <input
+              id="autoName"
+              name="autoName"
+              type="text"
+              value={form.autoName}
+              onChange={handleChange}
+              placeholder="Ramesh Auto"
+              className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
+            />
+            {errors.autoName && (
+              <p className="mt-1 text-xs font-bold text-red-600">{errors.autoName}</p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="autoPhone" className="block text-xs font-extrabold uppercase mb-1.5">
+              Auto / Driver Phone
+            </label>
+            <input
+              id="autoPhone"
+              name="autoPhone"
+              type="tel"
+              value={form.autoPhone}
+              onChange={handleChange}
+              placeholder="9123456780"
+              className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
+            />
+            {errors.autoPhone && (
+              <p className="mt-1 text-xs font-bold text-red-600">{errors.autoPhone}</p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="totalSeats" className="block text-xs font-extrabold uppercase mb-1.5">
+              Total Seat Capacity (includes you)
+            </label>
+            <input
+              id="totalSeats"
+              name="totalSeats"
+              type="number"
+              min={minSeatsAllowed}
+              max={20}
+              value={form.totalSeats}
+              onChange={handleChange}
+              className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
+            />
+            {errors.totalSeats && (
+              <p className="mt-1 text-xs font-bold text-red-600">{errors.totalSeats}</p>
+            )}
+          </div>
+
+          <div>
+            <label htmlFor="totalFare" className="block text-xs font-extrabold uppercase mb-1.5">
+              Estimated Total Fare (₹)
+            </label>
+            <input
+              id="totalFare"
+              name="totalFare"
+              type="number"
+              min={0}
+              step="1"
+              value={form.totalFare}
+              onChange={handleChange}
+              placeholder="150"
+              className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
+            />
+            {errors.totalFare && (
+              <p className="mt-1 text-xs font-bold text-red-600">{errors.totalFare}</p>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <label htmlFor="notes" className="block text-xs font-extrabold uppercase mb-1.5">
+            Optional Notes
+          </label>
+          <textarea
+            id="notes"
+            name="notes"
+            rows={3}
+            maxLength={500}
+            value={form.notes}
+            onChange={handleChange}
+            placeholder="Pickup landmark, luggage info, etc."
+            className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
+          />
+        </div>
+
+        <button
+          type="submit"
+          disabled={submitting}
+          style={{ backgroundColor: COLORS.neonLime }}
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-extrabold text-sm text-[#1A1A1A] border-2 border-[#1A1A1A] shadow-[4px_4px_0px_#1A1A1A] hover:translate-x-[1px] hover:translate-y-[1px] transition disabled:opacity-60 cursor-pointer"
+        >
+          {submitting ? (
+            <Loader2 className="w-4 h-4 animate-spin" />
+          ) : (
+            <CheckCircle2 className="w-4 h-4" strokeWidth={2.5} />
+          )}
+          <span>{submitting ? 'Saving...' : submitLabel}</span>
+        </button>
+      </form>
+
+      <aside className="lg:col-span-5 lg:sticky lg:top-24">
+        <div
+          className="rounded-3xl border-2 border-[#1A1A1A] p-6 text-white shadow-[5px_5px_0px_#1A1A1A]"
+          style={{ backgroundColor: COLORS.deepIndigo }}
+        >
+          <div className="flex items-center justify-between mb-4">
+            <span
+              className="px-3 py-1 rounded-full text-xs font-extrabold text-[#1A1A1A] border border-[#1A1A1A]"
+              style={{ backgroundColor: COLORS.neonLime }}
+            >
+              Live Fare-Split Preview
+            </span>
+          </div>
+
+          <div className="bg-white/10 rounded-2xl p-4 border border-white/20 mb-5">
+            <RouteVisualizer
+              pickup={form.pickupLocation}
+              destination={form.dropLocation}
+              dark
+            />
+          </div>
+
+          <div className="mb-5">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-white/70 mb-2">
+              Seat Allocation ({bookedSeats} Booked / {openSeats} Open)
+            </p>
+            <div className="grid grid-cols-4 gap-2">
+              {Array.from({ length: Math.min(seatsNum, 8) }).map((_, idx) => {
+                const isTaken = idx < bookedSeats;
+                return (
+                  <div
+                    key={idx}
+                    className={`p-2 rounded-xl border-2 border-[#1A1A1A] text-center font-extrabold text-xs ${
+                      isTaken ? 'bg-[#7C5CFC] text-white' : 'bg-[#D6F56B] text-[#1A1A1A]'
+                    }`}
+                  >
+                    {idx === 0 ? 'You' : isTaken ? 'Filled' : `Seat ${idx + 1}`}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            className="rounded-2xl border-2 border-[#1A1A1A] p-4 text-[#1A1A1A] flex items-center justify-between"
+            style={{ backgroundColor: COLORS.warmYellow }}
+          >
+            <div>
+              <p className="text-xs font-extrabold uppercase">Current Estimate / Person</p>
+              <p className="text-xs font-semibold text-[#1A1A1A]/75 mt-0.5">
+                ₹{fareNum} across {bookedSeats} booked rider{bookedSeats > 1 ? 's' : ''}
+              </p>
+            </div>
+            <div className="text-2xl font-extrabold">₹{estPerPerson}</div>
+          </div>
+        </div>
+      </aside>
+    </div>
   );
 }

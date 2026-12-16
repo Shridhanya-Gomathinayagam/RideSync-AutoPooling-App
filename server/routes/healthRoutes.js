@@ -14,7 +14,7 @@ router.get('/', (req, res) => {
   const readyState = mongoose.connection.readyState;
   res.status(200).json({
     status: 'ok',
-    service: 'AutoPool API',
+    service: 'RideSync API',
     database: DB_STATES[readyState] || 'unknown',
     timestamp: new Date().toISOString(),
   });

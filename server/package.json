@@ -1,7 +1,7 @@
 {
-  "name": "autopool-server",
+  "name": "ridesync-server",
   "version": "1.0.0",
-  "description": "AutoPool Express + Mongoose backend",
+  "description": "RideSync Express + Mongoose backend",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

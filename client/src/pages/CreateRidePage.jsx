@@ -13,24 +13,26 @@ export default function CreateRidePage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F6F6F8]">
       <Navbar />
-      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 space-y-5">
-        <Link
-          to="/dashboard"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Available Rides</span>
-        </Link>
-
-        <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm">
-          <h1 className="text-xl font-bold text-slate-900">Create a New Ride</h1>
-          <p className="mt-1 mb-6 text-sm text-slate-500">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+        <div>
+          <Link
+            to="/dashboard"
+            className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C5CFC] hover:underline mb-2"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to Available Rides</span>
+          </Link>
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A]">
+            Create a New Ride
+          </h1>
+          <p className="mt-1 text-sm text-[#1A1A1A]/70">
             You automatically occupy the first seat. Total seat capacity includes you.
           </p>
-          <RideForm submitLabel="Publish Ride" onSubmit={handleCreate} />
         </div>
+
+        <RideForm submitLabel="Publish Ride" onSubmit={handleCreate} />
       </main>
     </div>
   );

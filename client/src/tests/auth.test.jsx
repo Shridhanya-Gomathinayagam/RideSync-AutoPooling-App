@@ -46,7 +46,7 @@ describe('Phase 2.5 – Frontend Authentication', () => {
 
   it('redirects unauthenticated user from /dashboard to /login', async () => {
     renderAt('/dashboard');
-    expect(await screen.findByText(/sign in to autopool/i)).toBeInTheDocument();
+    expect(await screen.findByText(/sign in to ridesync/i)).toBeInTheDocument();
   });
 
   it('shows validation errors on empty login submit', async () => {
@@ -94,7 +94,7 @@ describe('Phase 2.5 – Frontend Authentication', () => {
     expect(localStorage.getItem(TOKEN_STORAGE_KEY)).toBe('jwt-token-123');
 
     fireEvent.click(screen.getByRole('button', { name: /logout/i }));
-    expect(await screen.findByText(/sign in to autopool/i)).toBeInTheDocument();
+    expect(await screen.findByText(/sign in to ridesync/i)).toBeInTheDocument();
     expect(localStorage.getItem(TOKEN_STORAGE_KEY)).toBeNull();
   });
 

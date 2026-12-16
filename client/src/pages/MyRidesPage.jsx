@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { AlertCircle, CheckCircle2, Loader2, PlusCircle } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { AlertCircle, CheckCircle2, Loader2, Plus } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import RideCard from '../components/RideCard';
+import { COLORS, EmptyStateGraphic } from '../components/BrandGraphics';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
 
 export default function MyRidesPage() {
   const { user } = useAuth();
+  const navigate = useNavigate();
   const [createdRides, setCreatedRides] = useState([]);
   const [joinedRides, setJoinedRides] = useState([]);
   const [tab, setTab] = useState('active');
@@ -63,64 +65,57 @@ export default function MyRidesPage() {
   const displayed =
     tab === 'active' ? activeRides : tab === 'joined' ? joinedRides : pastRides;
 
+  const tabs = [
+    { id: 'active', label: `Created & Upcoming (${activeRides.length})` },
+    { id: 'joined', label: `Joined Rides (${joinedRides.length})` },
+    { id: 'past', label: `Past & Cancelled (${pastRides.length})` },
+  ];
+
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F6F6F8]">
       <Navbar />
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">My Rides</h1>
-            <p className="text-sm text-slate-600">Manage rides you created or joined.</p>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A]">My Rides</h1>
+            <p className="text-sm text-[#1A1A1A]/70 mt-1">
+              Track rides you created, pools you joined, and past campus trips.
+            </p>
           </div>
           <Link
             to="/rides/new"
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 transition"
+            style={{ backgroundColor: COLORS.neonLime }}
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-extrabold text-xs text-[#1A1A1A] border-2 border-[#1A1A1A] shadow-[3px_3px_0px_#1A1A1A] self-start"
           >
-            <PlusCircle className="w-4 h-4" />
+            <Plus className="w-4 h-4" strokeWidth={2.5} />
             <span>Create Ride</span>
           </Link>
         </div>
 
-        <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-2">
-          <button
-            type="button"
-            onClick={() => setTab('active')}
-            className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold transition ${
-              tab === 'active'
-                ? 'bg-indigo-600 text-white'
-                : 'text-slate-600 hover:bg-slate-200/70'
-            }`}
-          >
-            Created & Upcoming ({activeRides.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('joined')}
-            className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold transition ${
-              tab === 'joined'
-                ? 'bg-indigo-600 text-white'
-                : 'text-slate-600 hover:bg-slate-200/70'
-            }`}
-          >
-            Joined Rides ({joinedRides.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('past')}
-            className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold transition ${
-              tab === 'past'
-                ? 'bg-indigo-600 text-white'
-                : 'text-slate-600 hover:bg-slate-200/70'
-            }`}
-          >
-            Past & Cancelled ({pastRides.length})
-          </button>
+        <div className="flex flex-wrap gap-2.5 bg-white p-2 rounded-2xl border-2 border-[#1A1A1A]">
+          {tabs.map((t) => {
+            const isActive = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => setTab(t.id)}
+                className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                  isActive
+                    ? 'bg-[#7C5CFC] text-white border border-[#1A1A1A] shadow-[2px_2px_0px_#1A1A1A]'
+                    : 'text-[#1A1A1A]/75 hover:bg-[#F6F6F8]'
+                }`}
+              >
+                {t.label}
+              </button>
+            );
+          })}
         </div>
 
         {error && (
           <div
             role="alert"
-            className="flex items-center gap-2 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700"
+            className="flex items-center gap-2.5 rounded-2xl bg-[#F4C3D4] border-2 border-[#1A1A1A] px-4 py-3 text-sm font-bold text-[#1A1A1A]"
           >
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
@@ -128,27 +123,39 @@ export default function MyRidesPage() {
         )}
 
         {success && (
-          <div className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-700">
+          <div
+            style={{ backgroundColor: COLORS.neonLime }}
+            className="flex items-center gap-2.5 rounded-2xl border-2 border-[#1A1A1A] px-4 py-3 text-sm font-bold text-[#1A1A1A]"
+          >
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{success}</span>
           </div>
         )}
 
         {loading ? (
-          <div className="py-12 flex items-center justify-center gap-2 text-slate-500">
-            <Loader2 className="w-5 h-5 animate-spin text-indigo-600" />
+          <div className="py-12 flex items-center justify-center gap-2 text-[#1A1A1A]/70 font-bold">
+            <Loader2 className="w-5 h-5 animate-spin text-[#7C5CFC]" />
             <span>Loading your rides...</span>
           </div>
         ) : displayed.length === 0 ? (
-          <div className="rounded-2xl bg-white border border-slate-200 p-10 text-center text-sm text-slate-500">
-            {tab === 'active'
-              ? 'You have no upcoming created rides.'
-              : tab === 'joined'
-              ? 'You have not joined any rides yet.'
-              : 'You have no past or cancelled rides.'}
-          </div>
+          <EmptyStateGraphic
+            title={
+              tab === 'active'
+                ? 'You have no upcoming created rides.'
+                : tab === 'joined'
+                ? 'You have not joined any rides yet.'
+                : 'You have no past or cancelled rides.'
+            }
+            subtitle={
+              tab === 'active'
+                ? 'Booked an auto to the station or mall? Publish it so batchmates can split the fare.'
+                : 'Explore live rides departing from campus gates and request a seat.'
+            }
+            actionLabel={tab === 'active' ? 'Create Ride' : 'Find Rides'}
+            onAction={() => navigate(tab === 'active' ? '/rides/new' : '/dashboard')}
+          />
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {displayed.map((ride) => (
               <RideCard
                 key={ride._id}

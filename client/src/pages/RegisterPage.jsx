@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Car, AlertCircle, Loader2, UserPlus } from 'lucide-react';
+import { AlertCircle, ArrowRight, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { AutoRickshawIllustration, BrandLogo, COLORS } from '../components/BrandGraphics';
 
 export default function RegisterPage() {
   const { register } = useAuth();
@@ -82,32 +83,62 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-slate-50">
-      <div className="w-full max-w-lg bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
-        <div className="flex items-center gap-3 mb-6">
-          <div className="p-2.5 rounded-xl bg-indigo-600 text-white">
-            <Car className="w-6 h-6" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold text-slate-900">Create Student Account</h1>
-            <p className="text-sm text-slate-500">Join AutoPool with your college credentials</p>
-          </div>
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12">
+      <div
+        className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between text-white"
+        style={{ backgroundColor: COLORS.deepIndigo }}
+      >
+        <BrandLogo darkText={false} />
+
+        <div className="my-8">
+          <span
+            className="inline-block px-3 py-1 rounded-full text-xs font-extrabold text-[#1A1A1A] mb-4 border-2 border-[#1A1A1A]"
+            style={{ backgroundColor: COLORS.warmYellow }}
+          >
+            100% Campus Verified
+          </span>
+          <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight mb-4">
+            Hop In With Your Batchmates.
+          </h1>
+          <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-6">
+            One account unlocks instant ride discovery, real-time fare splitting, and live seat
+            coordination across your campus gates.
+          </p>
+          <AutoRickshawIllustration className="w-full max-w-sm mx-auto h-auto" variant="hero" />
         </div>
 
-        {apiError && (
-          <div
-            role="alert"
-            className="mb-4 flex items-start gap-2 rounded-lg bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-sm text-rose-700"
-          >
-            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-            <span>{apiError}</span>
-          </div>
-        )}
+        <p className="text-xs text-white/65 border-t border-white/15 pt-4">
+          Your phone number stays private and is never shared publicly on ride listings.
+        </p>
+      </div>
 
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div className="lg:col-span-7 bg-white flex items-center justify-center p-6 sm:p-12">
+        <div className="w-full max-w-xl">
+          <div className="mb-6">
+            <span
+              className="inline-block px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider mb-2 border border-[#1A1A1A]"
+              style={{ backgroundColor: COLORS.pastelPink }}
+            >
+              Student Onboarding
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1A]">
+              Create Student Account
+            </h2>
+          </div>
+
+          {apiError && (
+            <div
+              role="alert"
+              className="mb-4 p-3.5 rounded-xl bg-[#F4C3D4] border-2 border-[#1A1A1A] text-xs font-bold flex items-center gap-2 text-[#1A1A1A]"
+            >
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>{apiError}</span>
+            </div>
+          )}
+
+          <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="name" className="block text-xs font-extrabold uppercase mb-1.5">
                 Full Name
               </label>
               <input
@@ -118,13 +149,13 @@ export default function RegisterPage() {
                 value={form.name}
                 onChange={handleChange}
                 placeholder="Aarav Sharma"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
               />
-              {errors.name && <p className="mt-1 text-xs text-rose-600">{errors.name}</p>}
+              {errors.name && <p className="text-xs font-bold text-red-600 mt-1">{errors.name}</p>}
             </div>
 
             <div>
-              <label htmlFor="studentId" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="studentId" className="block text-xs font-extrabold uppercase mb-1.5">
                 Student ID
               </label>
               <input
@@ -134,15 +165,15 @@ export default function RegisterPage() {
                 value={form.studentId}
                 onChange={handleChange}
                 placeholder="CS2024001"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold uppercase focus:bg-white focus:outline-none"
               />
-              {errors.studentId && <p className="mt-1 text-xs text-rose-600">{errors.studentId}</p>}
+              {errors.studentId && (
+                <p className="text-xs font-bold text-red-600 mt-1">{errors.studentId}</p>
+              )}
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="email" className="block text-xs font-extrabold uppercase mb-1.5">
                 College Email
               </label>
               <input
@@ -153,13 +184,15 @@ export default function RegisterPage() {
                 value={form.email}
                 onChange={handleChange}
                 placeholder="aarav@college.edu"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
               />
-              {errors.email && <p className="mt-1 text-xs text-rose-600">{errors.email}</p>}
+              {errors.email && (
+                <p className="text-xs font-bold text-red-600 mt-1">{errors.email}</p>
+              )}
             </div>
 
             <div>
-              <label htmlFor="phone" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="phone" className="block text-xs font-extrabold uppercase mb-1.5">
                 Phone Number
               </label>
               <input
@@ -170,15 +203,15 @@ export default function RegisterPage() {
                 value={form.phone}
                 onChange={handleChange}
                 placeholder="9876543210"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
               />
-              {errors.phone && <p className="mt-1 text-xs text-rose-600">{errors.phone}</p>}
+              {errors.phone && (
+                <p className="text-xs font-bold text-red-600 mt-1">{errors.phone}</p>
+              )}
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-slate-700 mb-1">
+              <label htmlFor="password" className="block text-xs font-extrabold uppercase mb-1.5">
                 Password
               </label>
               <input
@@ -189,15 +222,17 @@ export default function RegisterPage() {
                 value={form.password}
                 onChange={handleChange}
                 placeholder="Min. 6 characters"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
               />
-              {errors.password && <p className="mt-1 text-xs text-rose-600">{errors.password}</p>}
+              {errors.password && (
+                <p className="text-xs font-bold text-red-600 mt-1">{errors.password}</p>
+              )}
             </div>
 
             <div>
               <label
                 htmlFor="confirmPassword"
-                className="block text-sm font-medium text-slate-700 mb-1"
+                className="block text-xs font-extrabold uppercase mb-1.5"
               >
                 Confirm Password
               </label>
@@ -209,39 +244,42 @@ export default function RegisterPage() {
                 value={form.confirmPassword}
                 onChange={handleChange}
                 placeholder="Re-enter password"
-                className="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
               />
               {errors.confirmPassword && (
-                <p className="mt-1 text-xs text-rose-600">{errors.confirmPassword}</p>
+                <p className="text-xs font-bold text-red-600 mt-1">{errors.confirmPassword}</p>
               )}
             </div>
+
+            <div className="sm:col-span-2 pt-2">
+              <button
+                type="submit"
+                disabled={submitting}
+                style={{ backgroundColor: COLORS.neonLime }}
+                className="w-full py-4 rounded-xl font-extrabold text-sm text-[#1A1A1A] border-2 border-[#1A1A1A] shadow-[4px_4px_0px_#1A1A1A] hover:translate-x-[1px] hover:translate-y-[1px] transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Creating account...</span>
+                  </>
+                ) : (
+                  <>
+                    <span>Register</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </>
+                )}
+              </button>
+            </div>
+          </form>
+
+          <div className="mt-6 pt-5 border-t border-[#C5C2B8] flex items-center justify-between text-xs">
+            <span className="text-[#1A1A1A]/75">Already have a student account?</span>
+            <Link to="/login" className="font-extrabold text-[#7C5CFC] hover:underline">
+              Sign In Instead →
+            </Link>
           </div>
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60 disabled:cursor-not-allowed transition"
-          >
-            {submitting ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Creating account...</span>
-              </>
-            ) : (
-              <>
-                <UserPlus className="w-4 h-4" />
-                <span>Register</span>
-              </>
-            )}
-          </button>
-        </form>
-
-        <p className="mt-6 text-center text-sm text-slate-600">
-          Already have an account?{' '}
-          <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-700">
-            Sign in
-          </Link>
-        </p>
+        </div>
       </div>
     </div>
   );

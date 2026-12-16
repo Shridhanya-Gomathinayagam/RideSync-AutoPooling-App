@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   AlertCircle,
   ArrowLeft,
@@ -7,12 +7,11 @@ import {
   CheckCircle2,
   Clock,
   Loader2,
-  MapPin,
-  User,
   X,
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import StatusBadge from '../components/StatusBadge';
+import { COLORS, EmptyStateGraphic, RouteVisualizer } from '../components/BrandGraphics';
 import api from '../services/api';
 
 const REQUEST_LABELS = {
@@ -24,6 +23,7 @@ const REQUEST_LABELS = {
 
 export default function ManageRequestsPage() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [ride, setRide] = useState(null);
   const [requests, setRequests] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -75,20 +75,20 @@ export default function ManageRequestsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F6F6F8]">
       <Navbar />
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-8 space-y-5">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
         <Link
           to={`/rides/${id}`}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+          className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C5CFC] hover:underline"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Ride Details</span>
         </Link>
 
         {loading && (
-          <div className="py-12 flex items-center justify-center gap-2 text-slate-500">
-            <Loader2 className="w-5 h-5 animate-spin text-indigo-600" />
+          <div className="py-12 flex items-center justify-center gap-2 text-[#1A1A1A]/70 font-bold">
+            <Loader2 className="w-5 h-5 animate-spin text-[#7C5CFC]" />
             <span>Loading incoming requests...</span>
           </div>
         )}
@@ -96,7 +96,7 @@ export default function ManageRequestsPage() {
         {error && (
           <div
             role="alert"
-            className="flex items-center gap-2 rounded-xl bg-rose-50 border border-rose-200 px-4 py-3 text-sm text-rose-700"
+            className="flex items-center gap-2.5 rounded-2xl bg-[#F4C3D4] border-2 border-[#1A1A1A] px-4 py-3 text-sm font-bold text-[#1A1A1A]"
           >
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{error}</span>
@@ -104,7 +104,10 @@ export default function ManageRequestsPage() {
         )}
 
         {feedback && (
-          <div className="flex items-center gap-2 rounded-xl bg-emerald-50 border border-emerald-200 px-4 py-3 text-sm text-emerald-700">
+          <div
+            style={{ backgroundColor: COLORS.neonLime }}
+            className="flex items-center gap-2.5 rounded-2xl border-2 border-[#1A1A1A] px-4 py-3 text-sm font-bold text-[#1A1A1A]"
+          >
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{feedback}</span>
           </div>
@@ -112,88 +115,139 @@ export default function ManageRequestsPage() {
 
         {!loading && ride && (
           <>
-            <div className="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <h1 className="text-xl font-bold text-slate-900">
-                  Incoming Requests: {ride.pickupLocation} → {ride.dropLocation}
-                </h1>
-                <p className="mt-1 text-sm text-slate-600">
-                  Seats: <strong>{ride.seatsBooked}</strong>/{ride.totalSeats} booked (
-                  <strong>{ride.availableSeats}</strong> left) · Est. ₹{ride.farePerPerson}/person
-                </p>
+            <div
+              className="rounded-3xl border-2 border-[#1A1A1A] p-6 text-white shadow-[5px_5px_0px_#1A1A1A]"
+              style={{ backgroundColor: COLORS.deepIndigo }}
+            >
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div className="flex-1 space-y-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-[#D6F56B] text-[#1A1A1A] font-mono">
+                      #{ride._id?.slice(-6).toUpperCase()}
+                    </span>
+                    <StatusBadge status={ride.status} />
+                  </div>
+                  <h1 className="text-xl sm:text-2xl font-extrabold">
+                    Incoming Requests: {ride.pickupLocation} → {ride.dropLocation}
+                  </h1>
+                  <RouteVisualizer
+                    pickup={ride.pickupLocation}
+                    destination={ride.dropLocation}
+                    dark
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 shrink-0">
+                  <div className="bg-white/10 border border-white/20 rounded-2xl p-3.5 text-center">
+                    <p className="text-[10px] font-bold uppercase text-white/70">Seats</p>
+                    <p className="text-base font-extrabold mt-0.5">
+                      {ride.seatsBooked}/{ride.totalSeats} ({ride.availableSeats} left)
+                    </p>
+                  </div>
+                  <div
+                    style={{ backgroundColor: COLORS.warmYellow }}
+                    className="text-[#1A1A1A] border-2 border-[#1A1A1A] rounded-2xl p-3.5 text-center"
+                  >
+                    <p className="text-[10px] font-extrabold uppercase">Est. Share</p>
+                    <p className="text-base font-extrabold mt-0.5">₹{ride.farePerPerson}/person</p>
+                  </div>
+                </div>
               </div>
-              <StatusBadge status={ride.status} />
             </div>
 
             {requests.length === 0 ? (
-              <div className="rounded-2xl bg-white border border-slate-200 p-10 text-center text-sm text-slate-500">
-                No students have requested to join this ride yet.
-              </div>
+              <EmptyStateGraphic
+                title="No incoming requests yet"
+                subtitle="When students ask to join your auto pool, their pickup stop and profile will appear here."
+                actionLabel="Back to Ride Details"
+                onAction={() => navigate(`/rides/${id}`)}
+              />
             ) : (
-              <div className="space-y-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {requests.map((reqItem) => {
                   const isPending = reqItem.status === 'PENDING';
                   const noSeats = ride.availableSeats <= 0;
+                  const initials = reqItem.studentId?.name
+                    ? reqItem.studentId.name
+                        .split(' ')
+                        .map((n) => n[0])
+                        .join('')
+                        .slice(0, 2)
+                        .toUpperCase()
+                    : 'ST';
 
                   return (
                     <div
                       key={reqItem._id}
-                      className="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                      className="bg-white rounded-3xl border-2 border-[#1A1A1A] p-6 shadow-[4px_4px_0px_#1A1A1A] flex flex-col justify-between gap-4"
                     >
-                      <div className="space-y-1.5 text-sm">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <User className="w-4 h-4 text-slate-400" />
-                          <span className="font-semibold text-slate-900">
-                            {reqItem.studentId?.name}
-                          </span>
-                          <span className="text-slate-500">({reqItem.studentId?.studentId})</span>
+                      <div className="space-y-4">
+                        <div className="flex items-start justify-between gap-3">
+                          <div className="flex items-center gap-3">
+                            <div
+                              style={{ backgroundColor: COLORS.skyBlue }}
+                              className="w-11 h-11 rounded-2xl border-2 border-[#1A1A1A] font-extrabold text-sm flex items-center justify-center shrink-0"
+                            >
+                              {initials}
+                            </div>
+                            <div>
+                              <h2 className="text-base font-extrabold text-[#1A1A1A]">
+                                {reqItem.studentId?.name}
+                              </h2>
+                              <p className="text-xs font-bold text-[#1A1A1A]/65">
+                                ID: {reqItem.studentId?.studentId}
+                              </p>
+                            </div>
+                          </div>
+
                           <StatusBadge
                             status={reqItem.status}
                             label={REQUEST_LABELS[reqItem.status]}
                           />
                         </div>
 
-                        <div className="flex items-center gap-2 text-slate-700">
-                          <MapPin className="w-4 h-4 text-indigo-600 shrink-0" />
-                          <span>
-                            {reqItem.pickupLocation} → {reqItem.dropLocation}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-2 text-slate-500 text-xs">
-                          <Clock className="w-3.5 h-3.5 shrink-0" />
-                          <span>
-                            Preferred boarding:{' '}
-                            {new Date(reqItem.preferredBoardingAt).toLocaleString()}
-                          </span>
+                        <div className="p-3.5 rounded-2xl bg-[#F6F6F8] border border-[#C5C2B8] space-y-2">
+                          <RouteVisualizer
+                            pickup={reqItem.pickupLocation}
+                            destination={reqItem.dropLocation}
+                            compact
+                          />
+                          <div className="flex items-center gap-1.5 text-xs font-bold text-[#7C5CFC]">
+                            <Clock className="w-3.5 h-3.5 shrink-0" />
+                            <span>
+                              Preferred boarding:{' '}
+                              {new Date(reqItem.preferredBoardingAt).toLocaleString()}
+                            </span>
+                          </div>
                         </div>
 
                         {reqItem.message && (
-                          <p className="text-xs text-slate-600 bg-slate-50 rounded-lg px-3 py-1.5 border border-slate-100">
+                          <div className="p-3 rounded-xl bg-[#F4C3D4]/25 border border-[#1A1A1A]/20 text-xs font-medium text-[#1A1A1A]/85">
                             “{reqItem.message}”
-                          </p>
+                          </div>
                         )}
                       </div>
 
                       {isPending && (
-                        <div className="flex items-center gap-2 shrink-0">
-                          <button
-                            type="button"
-                            disabled={processingId === reqItem._id || noSeats}
-                            onClick={() => handleAction(reqItem._id, 'accept')}
-                            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50 transition"
-                          >
-                            <Check className="w-3.5 h-3.5" />
-                            <span>{noSeats ? 'Ride Full' : 'Accept'}</span>
-                          </button>
+                        <div className="grid grid-cols-2 gap-3 pt-1">
                           <button
                             type="button"
                             disabled={processingId === reqItem._id}
                             onClick={() => handleAction(reqItem._id, 'reject')}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50 transition"
+                            className="py-3 rounded-xl font-extrabold text-xs text-[#1A1A1A] bg-[#F4C3D4] border-2 border-[#1A1A1A] flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
                           >
-                            <X className="w-3.5 h-3.5" />
+                            <X className="w-4 h-4" />
                             <span>Reject</span>
+                          </button>
+                          <button
+                            type="button"
+                            disabled={processingId === reqItem._id || noSeats}
+                            onClick={() => handleAction(reqItem._id, 'accept')}
+                            style={{ backgroundColor: COLORS.neonLime }}
+                            className="py-3 rounded-xl font-extrabold text-xs text-[#1A1A1A] border-2 border-[#1A1A1A] shadow-[2px_2px_0px_#1A1A1A] flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                          >
+                            <Check className="w-4 h-4" />
+                            <span>{noSeats ? 'Ride Full' : 'Accept'}</span>
                           </button>
                         </div>
                       )}

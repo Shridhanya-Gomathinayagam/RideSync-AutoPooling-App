@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bell, Check, CheckCheck, Loader2 } from 'lucide-react';
 import api from '../services/api';
+import { COLORS } from './BrandGraphics';
 
 export default function NotificationBell() {
   const navigate = useNavigate();
@@ -98,13 +99,14 @@ export default function NotificationBell() {
         onClick={handleToggle}
         aria-label="Notifications"
         aria-expanded={open}
-        className="relative inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white p-2 text-slate-700 hover:bg-slate-50 transition"
+        className="relative w-10 h-10 rounded-xl bg-[#F6F6F8] hover:bg-[#FFE866] border-2 border-[#1A1A1A] flex items-center justify-center transition-colors cursor-pointer"
       >
-        <Bell className="w-4 h-4" />
+        <Bell className="w-4 h-4 text-[#1A1A1A]" strokeWidth={2.3} />
         {unreadCount > 0 && (
           <span
             aria-label={`${unreadCount} unread notifications`}
-            className="absolute -top-1.5 -right-1.5 min-w-[1.15rem] h-[1.15rem] px-1 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center"
+            style={{ backgroundColor: COLORS.neonLime }}
+            className="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full text-[11px] font-extrabold text-[#1A1A1A] border-2 border-[#1A1A1A] flex items-center justify-center"
           >
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
@@ -115,15 +117,26 @@ export default function NotificationBell() {
         <div
           role="region"
           aria-label="Notifications panel"
-          className="absolute right-0 mt-2 w-80 sm:w-96 rounded-2xl bg-white border border-slate-200 shadow-lg z-20 overflow-hidden"
+          className="absolute right-0 mt-3 w-80 sm:w-96 bg-white border-2 border-[#1A1A1A] rounded-2xl shadow-[6px_6px_0px_#1A1A1A] z-40 overflow-hidden"
         >
-          <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2">
-            <span className="text-sm font-bold text-slate-900">Notifications</span>
+          <div
+            style={{ backgroundColor: COLORS.deepIndigo }}
+            className="px-4 py-3 border-b-2 border-[#1A1A1A] flex items-center justify-between gap-2"
+          >
+            <div className="flex items-center gap-2">
+              <span className="font-extrabold text-sm text-white">Ride Alerts</span>
+              <span
+                style={{ backgroundColor: COLORS.neonLime }}
+                className="px-2 py-0.5 rounded-full text-xs font-extrabold text-[#1A1A1A]"
+              >
+                {unreadCount} new
+              </span>
+            </div>
             {unreadCount > 0 && (
               <button
                 type="button"
                 onClick={handleMarkAllRead}
-                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#D6F56B] hover:underline cursor-pointer"
               >
                 <CheckCheck className="w-3.5 h-3.5" />
                 <span>Mark all read</span>
@@ -131,47 +144,59 @@ export default function NotificationBell() {
             )}
           </div>
 
-          <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+          <div className="max-h-80 overflow-y-auto divide-y divide-[#C5C2B8]/50">
             {loading && notifications.length === 0 ? (
-              <div className="p-6 flex items-center justify-center gap-2 text-xs text-slate-500">
-                <Loader2 className="w-4 h-4 animate-spin text-indigo-600" />
+              <div className="p-6 flex items-center justify-center gap-2 text-xs font-bold text-[#1A1A1A]/70">
+                <Loader2 className="w-4 h-4 animate-spin text-[#7C5CFC]" />
                 <span>Loading notifications...</span>
               </div>
             ) : error ? (
-              <div className="p-4 text-xs text-rose-600">{error}</div>
+              <div className="p-4 text-xs font-bold text-[#1A1A1A] bg-[#F4C3D4]">
+                {error}
+              </div>
             ) : notifications.length === 0 ? (
-              <div className="p-6 text-center text-xs text-slate-500">
-                You&apos;re all caught up! No notifications yet.
+              <div className="p-8 text-center">
+                <p className="text-sm font-extrabold text-[#1A1A1A]">
+                  You&apos;re all caught up!
+                </p>
+                <p className="text-xs text-[#1A1A1A]/60 mt-1">
+                  No ride notifications right now.
+                </p>
               </div>
             ) : (
               notifications.map((notif) => (
                 <div
                   key={notif._id}
-                  className={`p-3.5 text-xs flex items-start justify-between gap-3 transition ${
-                    notif.isRead ? 'bg-white' : 'bg-indigo-50/50'
+                  className={`p-3.5 text-xs flex items-start justify-between gap-3 transition-colors ${
+                    notif.isRead ? 'bg-white hover:bg-[#F6F6F8]' : 'bg-[#F4C3D4]/25'
                   }`}
                 >
                   <button
                     type="button"
                     onClick={() => handleOpenNotification(notif)}
-                    className="flex-1 text-left space-y-1 hover:opacity-80"
+                    className="flex-1 text-left space-y-1 cursor-pointer"
                   >
                     <div className="flex items-start gap-2">
-                      {!notif.isRead && (
-                        <span
-                          aria-label="Unread"
-                          className="mt-1.5 w-2 h-2 rounded-full bg-indigo-600 shrink-0"
-                        />
-                      )}
+                      <span
+                        aria-label={notif.isRead ? 'Read' : 'Unread'}
+                        className="mt-1.5 w-2.5 h-2.5 rounded-full shrink-0"
+                        style={{
+                          backgroundColor: notif.isRead
+                            ? COLORS.warmBeige
+                            : COLORS.vibrantPurple,
+                        }}
+                      />
                       <p
                         className={`leading-relaxed ${
-                          notif.isRead ? 'text-slate-600' : 'font-semibold text-slate-900'
+                          notif.isRead
+                            ? 'text-[#1A1A1A]/75 font-medium'
+                            : 'font-extrabold text-[#1A1A1A]'
                         }`}
                       >
                         {notif.message}
                       </p>
                     </div>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] font-semibold text-[#7C5CFC] pl-4">
                       {new Date(notif.createdAt).toLocaleString()}
                     </p>
                   </button>
@@ -181,7 +206,7 @@ export default function NotificationBell() {
                       type="button"
                       onClick={() => handleMarkRead(notif._id)}
                       aria-label="Mark as read"
-                      className="shrink-0 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50"
+                      className="shrink-0 rounded-lg border border-[#1A1A1A] bg-white px-2 py-1 text-[11px] font-bold text-[#1A1A1A] hover:bg-[#D6F56B] cursor-pointer"
                     >
                       <Check className="w-3 h-3 inline mr-0.5" />
                       Read

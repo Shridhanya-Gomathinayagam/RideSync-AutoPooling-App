@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Calendar, MapPin, Phone, Users, IndianRupee, Edit, XCircle, Eye } from 'lucide-react';
+import { Calendar, ChevronRight, Edit3, Phone, Trash2 } from 'lucide-react';
+import { COLORS, RouteVisualizer } from './BrandGraphics';
 import StatusBadge from './StatusBadge';
 
 export default function RideCard({ ride, currentUserId, onCancel, cancellingId }) {
@@ -8,87 +9,134 @@ export default function RideCard({ ride, currentUserId, onCancel, cancellingId }
   const canModify = isCreator && !['CANCELLED', 'COMPLETED'].includes(ride.status);
 
   return (
-    <article className="rounded-2xl bg-white border border-slate-200 p-5 shadow-sm flex flex-col justify-between gap-4">
-      <div className="space-y-3">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <span className="text-xs font-mono text-slate-400">
-              Ride #{ride._id?.slice(-6).toUpperCase()}
+    <article className="bg-white rounded-3xl border-2 border-[#1A1A1A] p-5 sm:p-6 shadow-[4px_4px_0px_#1A1A1A] hover:shadow-[6px_6px_0px_#7C5CFC] transition-all flex flex-col justify-between gap-4">
+      <div>
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span className="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#1A1A1A] text-white font-mono">
+              #{ride._id?.slice(-6).toUpperCase()}
             </span>
-            <h3 className="mt-0.5 text-base font-bold text-slate-900 flex items-center gap-1.5 flex-wrap">
-              <MapPin className="w-4 h-4 text-indigo-600 shrink-0" />
-              <span>{ride.pickupLocation}</span>
-              <span className="text-slate-400">→</span>
-              <span>{ride.dropLocation}</span>
-            </h3>
+            {isCreator && (
+              <span
+                style={{ backgroundColor: COLORS.skyBlue }}
+                className="px-2.5 py-1 rounded-lg text-xs font-extrabold text-[#1A1A1A] border border-[#1A1A1A]"
+              >
+                Your Pool
+              </span>
+            )}
           </div>
           <StatusBadge status={ride.status} />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-600">
-          <div className="flex items-center gap-2">
-            <Calendar className="w-4 h-4 text-slate-400 shrink-0" />
-            <span>
-              {departure.toLocaleDateString()} at{' '}
-              {departure.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-            </span>
+        <div className="bg-[#F6F6F8] rounded-2xl border border-[#C5C2B8] p-3.5 mb-4">
+          <RouteVisualizer
+            pickup={ride.pickupLocation}
+            destination={ride.dropLocation}
+            compact
+          />
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4 text-xs">
+          <div className="flex items-center gap-2 bg-[#F6F6F8] px-3 py-2 rounded-xl">
+            <Calendar className="w-4 h-4 text-[#7C5CFC] shrink-0" />
+            <div>
+              <p className="text-[10px] font-bold uppercase text-[#1A1A1A]/55">Departure</p>
+              <p className="font-extrabold text-[#1A1A1A]">
+                {departure.toLocaleDateString()} •{' '}
+                {departure.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+              </p>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <Phone className="w-4 h-4 text-slate-400 shrink-0" />
-            <span>
-              {ride.autoName} · {ride.autoPhone}
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-slate-400 shrink-0" />
-            <span>
-              {ride.seatsBooked}/{ride.totalSeats} booked ({ride.availableSeats} left)
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <IndianRupee className="w-4 h-4 text-slate-400 shrink-0" />
-            <span>
-              Est. ₹{ride.farePerPerson}/person (₹{ride.totalFare} total)
-            </span>
+
+          <div className="flex items-center gap-2 bg-[#F6F6F8] px-3 py-2 rounded-xl">
+            <Phone className="w-4 h-4 text-[#1A1A1A] shrink-0" />
+            <div className="min-w-0">
+              <p className="text-[10px] font-bold uppercase text-[#1A1A1A]/55">Auto & Contact</p>
+              <p className="font-extrabold text-[#1A1A1A] truncate">
+                {ride.autoName} · {ride.autoPhone}
+              </p>
+            </div>
           </div>
         </div>
 
-        <p className="text-xs text-slate-500">
-          Posted by <span className="font-medium text-slate-700">{ride.createdBy?.name}</span>
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl border-2 border-[#1A1A1A] bg-white">
+          <div>
+            <div className="flex items-center gap-1.5 mb-1">
+              {Array.from({ length: Math.min(ride.totalSeats, 8) }).map((_, idx) => {
+                const filled = idx < ride.seatsBooked;
+                return (
+                  <span
+                    key={idx}
+                    className={`w-6 h-6 rounded-lg border border-[#1A1A1A] flex items-center justify-center text-[10px] font-extrabold ${
+                      filled ? 'bg-[#7C5CFC] text-white' : 'bg-[#D6F56B] text-[#1A1A1A]'
+                    }`}
+                  >
+                    {filled ? '✓' : '+'}
+                  </span>
+                );
+              })}
+            </div>
+            <p className="text-xs font-bold text-[#1A1A1A]">
+              {ride.seatsBooked}/{ride.totalSeats} booked ({ride.availableSeats} left)
+            </p>
+          </div>
+
+          <div
+            style={{ backgroundColor: COLORS.warmYellow }}
+            className="px-3.5 py-2 rounded-xl border-2 border-[#1A1A1A] text-right"
+          >
+            <p className="text-[10px] font-extrabold uppercase text-[#1A1A1A]/75">
+              Est. Per Person
+            </p>
+            <p className="text-base font-extrabold text-[#1A1A1A] leading-tight">
+              ₹{ride.farePerPerson}
+              <span className="text-[11px] font-bold text-[#1A1A1A]/70 ml-1">
+                / ₹{ride.totalFare} total
+              </span>
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
-        <Link
-          to={`/rides/${ride._id}`}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 transition"
-        >
-          <Eye className="w-3.5 h-3.5" />
-          <span>View Details</span>
-        </Link>
+      <div className="pt-3 border-t border-[#C5C2B8]/70 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-semibold text-[#1A1A1A]/70">
+          Host: <span className="font-extrabold text-[#1A1A1A]">{ride.createdBy?.name}</span>
+        </p>
 
-        {canModify && (
-          <>
-            <Link
-              to={`/rides/${ride._id}/edit`}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition"
-            >
-              <Edit className="w-3.5 h-3.5" />
-              <span>Edit</span>
-            </Link>
-            {onCancel && (
-              <button
-                type="button"
-                disabled={cancellingId === ride._id}
-                onClick={() => onCancel(ride._id)}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50 transition"
+        <div className="flex items-center gap-2">
+          {canModify && (
+            <>
+              <Link
+                to={`/rides/${ride._id}/edit`}
+                aria-label="Edit"
+                className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-[#F6F6F8] hover:bg-[#A5D8FF] border-2 border-[#1A1A1A] text-xs font-extrabold text-[#1A1A1A] transition"
               >
-                <XCircle className="w-3.5 h-3.5" />
-                <span>{cancellingId === ride._id ? 'Cancelling...' : 'Cancel Ride'}</span>
-              </button>
-            )}
-          </>
-        )}
+                <Edit3 className="w-3.5 h-3.5" />
+                <span>Edit</span>
+              </Link>
+              {onCancel && (
+                <button
+                  type="button"
+                  disabled={cancellingId === ride._id}
+                  onClick={() => onCancel(ride._id)}
+                  className="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-[#F6F6F8] hover:bg-[#F4C3D4] border-2 border-[#1A1A1A] text-xs font-extrabold text-[#1A1A1A] disabled:opacity-50 transition cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>{cancellingId === ride._id ? 'Cancelling...' : 'Cancel Ride'}</span>
+                </button>
+              )}
+            </>
+          )}
+
+          <Link
+            to={`/rides/${ride._id}`}
+            style={{ backgroundColor: COLORS.vibrantPurple }}
+            className="inline-flex items-center gap-1 px-4 py-2 rounded-xl text-xs font-extrabold text-white border-2 border-[#1A1A1A] shadow-[2px_2px_0px_#1A1A1A] hover:translate-x-[1px] hover:translate-y-[1px] transition"
+          >
+            <span>View Details</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
       </div>
     </article>
   );
