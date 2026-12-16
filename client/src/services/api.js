@@ -2,8 +2,13 @@ import axios from 'axios';
 
 export const TOKEN_STORAGE_KEY = 'ridesync_token';
 
+const normalizeApiBaseUrl = (rawUrl) => {
+  const base = (rawUrl || 'http://localhost:5000/api').trim().replace(/\/+$/, '');
+  return base.endsWith('/api') ? base : `${base}/api`;
+};
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: normalizeApiBaseUrl(import.meta.env.VITE_API_URL),
   headers: {
     'Content-Type': 'application/json',
   },
