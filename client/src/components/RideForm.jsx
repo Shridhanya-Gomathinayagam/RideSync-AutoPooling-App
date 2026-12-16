@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
+import { AlertCircle, Calendar, CheckCircle2, Clock, Loader2 } from 'lucide-react';
 import { COLORS, RouteVisualizer } from './BrandGraphics';
 
 const toLocalInputParts = (isoDate) => {
@@ -35,6 +35,8 @@ export default function RideForm({
   const [errors, setErrors] = useState({});
   const [apiError, setApiError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [dateFocused, setDateFocused] = useState(false);
+  const [timeFocused, setTimeFocused] = useState(false);
 
   const validate = () => {
     const next = {};
@@ -165,14 +167,22 @@ export default function RideForm({
             <label htmlFor="travelDate" className="block text-xs font-extrabold uppercase mb-1.5">
               Travel Date
             </label>
-            <input
-              id="travelDate"
-              name="travelDate"
-              type="date"
-              value={form.travelDate}
-              onChange={handleChange}
-              className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
-            />
+            <div className="relative">
+              <input
+                id="travelDate"
+                name="travelDate"
+                type={form.travelDate || dateFocused ? 'date' : 'text'}
+                placeholder="dd-mm-yyyy"
+                value={form.travelDate}
+                onFocus={() => setDateFocused(true)}
+                onBlur={() => setDateFocused(false)}
+                onChange={handleChange}
+                className="w-full px-3.5 pr-10 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
+              />
+              {!form.travelDate && !dateFocused && (
+                <Calendar className="w-4 h-4 text-[#1A1A1A]/70 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              )}
+            </div>
             {errors.travelDate && (
               <p className="mt-1 text-xs font-bold text-red-600">{errors.travelDate}</p>
             )}
@@ -182,14 +192,22 @@ export default function RideForm({
             <label htmlFor="departureTime" className="block text-xs font-extrabold uppercase mb-1.5">
               Departure Time
             </label>
-            <input
-              id="departureTime"
-              name="departureTime"
-              type="time"
-              value={form.departureTime}
-              onChange={handleChange}
-              className="w-full px-3.5 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
-            />
+            <div className="relative">
+              <input
+                id="departureTime"
+                name="departureTime"
+                type={form.departureTime || timeFocused ? 'time' : 'text'}
+                placeholder="--:--"
+                value={form.departureTime}
+                onFocus={() => setTimeFocused(true)}
+                onBlur={() => setTimeFocused(false)}
+                onChange={handleChange}
+                className="w-full px-3.5 pr-10 py-3 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
+              />
+              {!form.departureTime && !timeFocused && (
+                <Clock className="w-4 h-4 text-[#1A1A1A]/70 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              )}
+            </div>
             {errors.departureTime && (
               <p className="mt-1 text-xs font-bold text-red-600">{errors.departureTime}</p>
             )}

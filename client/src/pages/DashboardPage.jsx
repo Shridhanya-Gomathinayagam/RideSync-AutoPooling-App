@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
+  Calendar,
   Loader2,
   MapPin,
   Navigation,
@@ -32,6 +33,7 @@ export default function DashboardPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [filters, setFilters] = useState(INITIAL_FILTERS);
+  const [dateFocused, setDateFocused] = useState(false);
   const [rides, setRides] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -194,15 +196,21 @@ export default function DashboardPage() {
               />
             </div>
 
-            <div className="lg:col-span-2">
+            <div className="lg:col-span-2 relative">
               <input
                 name="date"
-                type="date"
+                type={filters.date || dateFocused ? 'date' : 'text'}
                 aria-label="Travel date"
+                placeholder="dd-mm-yyyy"
                 value={filters.date}
+                onFocus={() => setDateFocused(true)}
+                onBlur={() => setDateFocused(false)}
                 onChange={handleFilterChange}
-                className="w-full px-3 py-2.5 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
+                className="w-full px-3 pr-9 py-2.5 rounded-xl bg-[#F6F6F8] border-2 border-[#1A1A1A] text-sm font-semibold focus:bg-white focus:outline-none"
               />
+              {!filters.date && !dateFocused && (
+                <Calendar className="w-4 h-4 text-[#1A1A1A]/70 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              )}
             </div>
 
             <div className="lg:col-span-2">
