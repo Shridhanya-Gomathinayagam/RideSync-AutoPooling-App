@@ -117,7 +117,7 @@ export default function NotificationBell() {
         <div
           role="region"
           aria-label="Notifications panel"
-          className="absolute right-0 mt-3 w-80 sm:w-96 bg-white border-2 border-[#1A1A1A] rounded-2xl shadow-[6px_6px_0px_#1A1A1A] z-40 overflow-hidden"
+          className="absolute right-0 mt-3 w-[calc(100vw-2rem)] max-w-sm sm:w-96 bg-white border-2 border-[#1A1A1A] rounded-2xl shadow-[6px_6px_0px_#1A1A1A] z-40 overflow-hidden"
         >
           <div
             style={{ backgroundColor: COLORS.deepIndigo }}

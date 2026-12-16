@@ -52,7 +52,7 @@ export default function RideCard({ ride, currentUserId, onCancel, cancellingId }
             <Phone className="w-4 h-4 text-[#1A1A1A] shrink-0" />
             <div className="min-w-0">
               <p className="text-[10px] font-bold uppercase text-[#1A1A1A]/55">Auto & Contact</p>
-              <p className="font-extrabold text-[#1A1A1A] truncate">
+              <p className="font-extrabold text-[#1A1A1A] break-words">
                 {ride.autoName} · {ride.autoPhone}
               </p>
             </div>

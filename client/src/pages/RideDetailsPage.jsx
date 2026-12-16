@@ -162,7 +162,7 @@ export default function RideDetailsPage() {
             <span>Back</span>
           </button>
           {ride && (
-            <code className="px-2.5 py-1 rounded-lg bg-white border border-[#1A1A1A] text-xs font-extrabold">
+            <code className="px-2.5 py-1 rounded-lg bg-white border border-[#1A1A1A] text-xs font-extrabold break-all max-w-full">
               Ride ID: {ride._id}
             </code>
           )}

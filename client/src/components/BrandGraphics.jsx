@@ -16,105 +16,134 @@ export const COLORS = {
 export function AutoRickshawIllustration({ className = 'w-80 h-auto', variant = 'hero' }) {
   return (
     <svg
-      viewBox="0 0 420 260"
+      viewBox="0 0 400 250"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-label="RideSync Indian Auto-Rickshaw Illustration"
     >
+      {/* Dashed Orbit Arc Above Roof */}
       <path
-        d="M28 210 C 80 40, 340 40, 392 210"
+        d="M84 96 C 122 24, 278 24, 326 96"
         stroke={variant === 'hero' ? '#7C5CFC' : '#C5C2B8'}
         strokeWidth="2.5"
-        strokeDasharray="7 7"
-        opacity="0.55"
-      />
-      <g transform="translate(52, 128)">
-        <circle cx="14" cy="14" r="14" fill="#D6F56B" stroke="#1A1A1A" strokeWidth="2" />
-        <circle cx="14" cy="14" r="5" fill="#1A1A1A" />
-      </g>
-      <g transform="translate(340, 128)">
-        <circle cx="14" cy="14" r="14" fill="#FFE866" stroke="#1A1A1A" strokeWidth="2" />
-        <path
-          d="M14 7L16.2 11.5L21 12.2L17.5 15.6L18.3 20.4L14 18.1L9.7 20.4L10.5 15.6L7 12.2L11.8 11.5L14 7Z"
-          fill="#1A1A1A"
-        />
-      </g>
-      <rect x="20" y="216" width="380" height="14" rx="7" fill="#1A1A1A" />
-      <line
-        x1="44"
-        y1="223"
-        x2="376"
-        y2="223"
-        stroke="#FFE866"
-        strokeWidth="2.5"
-        strokeDasharray="16 12"
+        strokeDasharray="6 6"
         strokeLinecap="round"
+        opacity="0.85"
       />
-      <line x1="28" y1="150" x2="62" y2="150" stroke="#D6F56B" strokeWidth="3" strokeLinecap="round" />
-      <line x1="16" y1="168" x2="54" y2="168" stroke="#A5D8FF" strokeWidth="3" strokeLinecap="round" />
-      <line x1="36" y1="186" x2="66" y2="186" stroke="#F4C3D4" strokeWidth="3" strokeLinecap="round" />
 
-      <g transform="translate(76, 46)">
+      {/* Subtle Speed Lines Behind Auto */}
+      <line x1="36" y1="142" x2="72" y2="142" stroke="#1A1A1A" strokeWidth="2.5" strokeLinecap="round" opacity="0.5" />
+      <line x1="48" y1="154" x2="74" y2="154" stroke="#1A1A1A" strokeWidth="2.5" strokeLinecap="round" opacity="0.5" />
+
+      {/* Exhaust Puffs */}
+      <circle cx="48" cy="182" r="5" fill="#F6F6F8" opacity="0.85" />
+      <path
+        d="M62 184 C 60 177, 68 172, 74 176 C 78 171, 88 174, 88 182 C 92 185, 89 192, 82 192 L 66 192 C 61 192, 59 187, 62 184 Z"
+        fill="#F6F6F8"
+        opacity="0.95"
+      />
+
+      {/* Ground Shadow */}
+      <ellipse cx="212" cy="206" rx="126" ry="8" fill="#1A1A1A" opacity="0.45" />
+
+      {/* Main Indian Auto-Rickshaw */}
+      <g transform="translate(82, 56)">
+        {/* Black Curved Canopy Roof */}
         <path
-          d="M36 92 C 36 42, 76 22, 134 22 L 182 22 C 194 22, 202 30, 204 42 L 212 92 Z"
+          d="M14 78 C 14 28, 34 12, 82 12 L 176 12 C 194 12, 206 20, 212 36 L 222 76 L 14 78 Z"
           fill="#1A1A1A"
-          stroke="#1A1A1A"
-          strokeWidth="3"
-        />
-        <path d="M84 25 C 76 48, 74 70, 74 92" stroke="#7C5CFC" strokeWidth="2.5" />
-        <path d="M136 22 C 132 48, 130 70, 130 92" stroke="#7C5CFC" strokeWidth="2.5" />
-        <path
-          d="M66 92 L 74 44 C 76 36, 84 32, 94 32 L 166 32 C 174 32, 180 38, 182 46 L 188 92 Z"
-          fill="#A5D8FF"
-          stroke="#1A1A1A"
-          strokeWidth="2.5"
-        />
-        <circle cx="105" cy="57" r="11" fill="#F4C3D4" stroke="#1A1A1A" strokeWidth="2" />
-        <path d="M88 91 C 88 76, 122 76, 122 91" fill="#7C5CFC" stroke="#1A1A1A" strokeWidth="2" />
-        <circle cx="148" cy="55" r="11.5" fill="#FFE866" stroke="#1A1A1A" strokeWidth="2" />
-        <path d="M130 91 C 130 75, 166 75, 166 91" fill="#D6F56B" stroke="#1A1A1A" strokeWidth="2" />
-        <path
-          d="M28 118 C 28 100, 38 92, 56 92 L 212 92 L 228 124 C 232 132, 226 144, 214 144 L 40 144 C 30 144, 28 134, 28 118 Z"
-          fill="#D6F56B"
-          stroke="#1A1A1A"
-          strokeWidth="3"
-        />
-        <rect x="30" y="106" width="188" height="14" fill="#FFE866" stroke="#1A1A1A" strokeWidth="2" />
-        <rect x="44" y="109" width="18" height="8" rx="2" fill="#1A1A1A" />
-        <rect x="70" y="109" width="18" height="8" rx="2" fill="#1A1A1A" />
-        <rect x="96" y="109" width="18" height="8" rx="2" fill="#1A1A1A" />
-        <rect x="122" y="109" width="18" height="8" rx="2" fill="#1A1A1A" />
-        <rect x="148" y="109" width="18" height="8" rx="2" fill="#1A1A1A" />
-        <g transform="translate(194, 48)">
-          <rect x="0" y="14" width="4" height="30" fill="#1A1A1A" />
-          <rect x="2" y="0" width="28" height="16" rx="4" fill="#F4C3D4" stroke="#1A1A1A" strokeWidth="2" />
-          <circle cx="16" cy="8" r="3" fill="#1A1A1A" />
-        </g>
-        <path
-          d="M188 32 L 218 32 L 234 92 L 204 92 Z"
-          fill="#FFFFFF"
-          fillOpacity="0.85"
           stroke="#1A1A1A"
           strokeWidth="3"
           strokeLinejoin="round"
         />
-        <line x1="205" y1="42" x2="216" y2="82" stroke="#A5D8FF" strokeWidth="3" strokeLinecap="round" />
-        <circle cx="233" cy="112" r="9" fill="#FFE866" stroke="#1A1A1A" strokeWidth="2.5" />
+        {/* Subtle Canopy Roof Highlight */}
         <path
-          d="M214 144 C 218 122, 248 122, 254 146"
-          fill="#7C5CFC"
-          stroke="#1A1A1A"
-          strokeWidth="2.5"
+          d="M28 46 C 32 24, 50 18, 86 18 L 170 18"
+          stroke="#3A3A3A"
+          strokeWidth="3"
           strokeLinecap="round"
         />
-        <path d="M44 144 C 48 118, 92 118, 96 144" fill="#1A1A1A" />
-        <circle cx="70" cy="150" r="22" fill="#1A1A1A" />
-        <circle cx="70" cy="150" r="11" fill="#FFFFFF" stroke="#1A1A1A" strokeWidth="2" />
-        <circle cx="70" cy="150" r="4" fill="#7C5CFC" />
-        <circle cx="232" cy="150" r="21" fill="#1A1A1A" />
-        <circle cx="232" cy="150" r="10.5" fill="#FFFFFF" stroke="#1A1A1A" strokeWidth="2" />
-        <circle cx="232" cy="150" r="4" fill="#D6F56B" />
+
+        {/* Open Cabin Interior (Deep Indigo/Purple) */}
+        <path
+          d="M78 24 L 182 24 C 192 24, 198 30, 200 40 L 204 124 L 84 124 L 78 78 Z"
+          fill="#26147E"
+          stroke="#1A1A1A"
+          strokeWidth="2.5"
+        />
+        {/* Rear Passenger Seat */}
+        <path
+          d="M84 74 L 106 74 C 110 74, 112 78, 112 84 L 112 114 L 84 114 Z"
+          fill="#7C5CFC"
+          stroke="#1A1A1A"
+          strokeWidth="2"
+        />
+        <rect x="82" y="88" width="28" height="10" rx="3" fill="#FFE866" stroke="#1A1A1A" strokeWidth="2" />
+
+        {/* Cabin Frame Pillars & Handlebar */}
+        <line x1="136" y1="24" x2="136" y2="124" stroke="#1A1A1A" strokeWidth="4" />
+        <rect x="142" y="64" width="10" height="44" rx="4" fill="#3A3A3A" stroke="#1A1A1A" strokeWidth="2" />
+        <rect x="150" y="96" width="24" height="10" rx="4" fill="#1A1A1A" />
+        {/* Steering Handlebar */}
+        <path d="M188 70 L 176 74 L 174 82" stroke="#1A1A1A" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+
+        {/* Front Windshield (Sky Blue) */}
+        <path
+          d="M198 22 L 214 22 C 222 36, 228 54, 230 68 L 204 68 Z"
+          fill="#A5D8FF"
+          stroke="#1A1A1A"
+          strokeWidth="2.5"
+          strokeLinejoin="round"
+        />
+        <line x1="208" y1="30" x2="218" y2="60" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
+
+        {/* Lower Yellow Body Shell */}
+        <path
+          d="M10 78 L 84 78 L 96 106 L 194 106 L 196 68 L 230 68 L 236 106 C 238 118, 232 132, 220 132 L 22 132 C 12 132, 8 122, 10 108 Z"
+          fill="#FFE866"
+          stroke="#1A1A1A"
+          strokeWidth="3"
+          strokeLinejoin="round"
+        />
+
+        {/* Rear Tail Light */}
+        <rect x="7" y="98" width="6" height="14" rx="2" fill="#F4C3D4" stroke="#1A1A1A" strokeWidth="2" />
+
+        {/* Decorative Accent Stripes on Yellow Side Panel */}
+        <line x1="28" y1="92" x2="72" y2="92" stroke="#7C5CFC" strokeWidth="2.5" strokeLinecap="round" />
+        <line x1="28" y1="99" x2="64" y2="99" stroke="#7C5CFC" strokeWidth="2.5" strokeLinecap="round" />
+
+        {/* Front Headlight / Bumper Housing */}
+        <rect x="220" y="76" width="14" height="16" rx="4" fill="#1A1A1A" />
+        <circle cx="228" cy="84" r="3.5" fill="#FFE866" />
+        <rect x="224" y="100" width="12" height="14" rx="3" fill="#1A1A1A" />
+
+        {/* Rear Fender (Neon Lime) */}
+        <path
+          d="M28 132 C 32 108, 72 108, 76 132 Z"
+          fill="#D6F56B"
+          stroke="#1A1A1A"
+          strokeWidth="2.5"
+        />
+
+        {/* Front Fender (Yellow/Charcoal) */}
+        <path
+          d="M196 132 C 200 108, 238 108, 242 132 Z"
+          fill="#FFE866"
+          stroke="#1A1A1A"
+          strokeWidth="2.5"
+        />
+
+        {/* Rear Wheel */}
+        <circle cx="52" cy="134" r="20" fill="#1A1A1A" />
+        <circle cx="52" cy="134" r="11" fill="#C5C2B8" stroke="#1A1A1A" strokeWidth="2" />
+        <circle cx="52" cy="134" r="4.5" fill="#1A1A1A" />
+
+        {/* Front Wheel */}
+        <circle cx="218" cy="134" r="20" fill="#1A1A1A" />
+        <circle cx="218" cy="134" r="11" fill="#C5C2B8" stroke="#1A1A1A" strokeWidth="2" />
+        <circle cx="218" cy="134" r="4.5" fill="#1A1A1A" />
       </g>
     </svg>
   );
@@ -163,10 +192,10 @@ export function BrandLogo({ darkText = true }) {
 export function RouteVisualizer({ pickup, destination, compact = false, dark = false }) {
   return (
     <div className={`w-full ${compact ? 'py-0.5' : 'py-1.5'}`}>
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2 min-w-0 flex-1">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 sm:gap-2">
+        <div className="flex items-start sm:items-center gap-2 min-w-0 flex-1">
           <div
-            className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 border-2 border-[#1A1A1A]"
+            className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 border-2 border-[#1A1A1A] mt-0.5 sm:mt-0"
             style={{ backgroundColor: COLORS.neonLime }}
           >
             <div className="w-2.5 h-2.5 rounded-full bg-[#1A1A1A]" />
@@ -180,7 +209,7 @@ export function RouteVisualizer({ pickup, destination, compact = false, dark = f
               Pickup
             </p>
             <p
-              className={`font-bold truncate ${compact ? 'text-sm' : 'text-base'} ${
+              className={`font-bold break-words ${compact ? 'text-sm' : 'text-base'} ${
                 dark ? 'text-white' : 'text-[#1A1A1A]'
               }`}
             >
@@ -189,7 +218,7 @@ export function RouteVisualizer({ pickup, destination, compact = false, dark = f
           </div>
         </div>
 
-        <div className="flex items-center justify-center px-1 shrink-0 w-14 sm:w-20">
+        <div className="hidden sm:flex items-center justify-center px-1 shrink-0 w-16 md:w-20">
           <svg viewBox="0 0 96 24" className="w-full h-6 overflow-visible">
             <line
               x1="4"
@@ -212,28 +241,35 @@ export function RouteVisualizer({ pickup, destination, compact = false, dark = f
           </svg>
         </div>
 
-        <div className="flex items-center justify-end gap-2 min-w-0 flex-1 text-right">
-          <div className="min-w-0">
+        <div className="flex sm:hidden items-center pl-3">
+          <div
+            className="h-4 border-l-2 border-dashed"
+            style={{ borderColor: dark ? '#A5D8FF' : '#7C5CFC' }}
+          />
+        </div>
+
+        <div className="flex items-start sm:items-center sm:justify-end gap-2 min-w-0 flex-1 sm:text-right">
+          <div
+            className="sm:order-2 w-7 h-7 rounded-full flex items-center justify-center shrink-0 border-2 border-[#1A1A1A] mt-0.5 sm:mt-0"
+            style={{ backgroundColor: COLORS.pastelPink }}
+          >
+            <MapPin className="w-3.5 h-3.5 text-[#1A1A1A]" strokeWidth={2.5} />
+          </div>
+          <div className="min-w-0 sm:order-1">
             <p
-              className={`text-[10px] font-bold uppercase tracking-wider ${
+              className={`text-[10px] font-bold uppercase tracking-wider whitespace-nowrap ${
                 dark ? 'text-white/60' : 'text-[#1A1A1A]/55'
               }`}
             >
               Drop-off
             </p>
             <p
-              className={`font-bold truncate ${compact ? 'text-sm' : 'text-base'} ${
+              className={`font-bold break-words ${compact ? 'text-sm' : 'text-base'} ${
                 dark ? 'text-white' : 'text-[#1A1A1A]'
               }`}
             >
               {destination || 'Select Drop-off'}
             </p>
-          </div>
-          <div
-            className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 border-2 border-[#1A1A1A]"
-            style={{ backgroundColor: COLORS.pastelPink }}
-          >
-            <MapPin className="w-3.5 h-3.5 text-[#1A1A1A]" strokeWidth={2.5} />
           </div>
         </div>
       </div>
