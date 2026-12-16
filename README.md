@@ -1,5 +1,7 @@
 # RideSync - Auto Pooling App
 
+##Live Application : https://ridesync-autopooling-app-client-peach.vercel.app/
+
 **RideSync** is a full-stack MERN (MongoDB, Express.js, React.js, Node.js) web application built for college students to share auto-rickshaw rides along overlapping routes and split the estimated fare fairly.
 
 ---
