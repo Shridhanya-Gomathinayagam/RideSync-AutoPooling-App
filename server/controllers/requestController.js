@@ -24,11 +24,6 @@ const createRequest = async (req, res, next) => {
       return next(new Error('This ride is not accepting new requests'));
     }
 
-    if (ride.departureAt <= new Date()) {
-      res.status(400);
-      return next(new Error('Cannot request a ride that has already departed'));
-    }
-
     const boardingDate = new Date(preferredBoardingAt);
     if (Number.isNaN(boardingDate.getTime())) {
       res.status(400);
@@ -140,11 +135,6 @@ const acceptRequest = async (req, res, next) => {
     if (['CANCELLED', 'COMPLETED', 'CLOSED'].includes(ride.status)) {
       res.status(400);
       return next(new Error(`Cannot accept requests for a ${ride.status.toLowerCase()} ride`));
-    }
-
-    if (ride.departureAt <= new Date()) {
-      res.status(400);
-      return next(new Error('Cannot accept requests for a ride that has already departed'));
     }
 
     // Atomically transition PENDING -> ACCEPTED so concurrent calls cannot double-accept
