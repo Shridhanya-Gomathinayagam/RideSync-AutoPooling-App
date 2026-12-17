@@ -329,6 +329,31 @@ export default function RideDetailsPage() {
                     Host Control Center
                   </span>
                   <h2 className="text-xl font-extrabold text-[#1A1A1A]">Manage Your Auto Pool</h2>
+
+                  <div className="p-4 rounded-2xl bg-[#F6F6F8] border-2 border-[#1A1A1A] space-y-2.5">
+                    <p className="text-xs font-extrabold uppercase text-[#1A1A1A]/70">
+                      Your Host Journey
+                    </p>
+                    <JourneyControls
+                      request={{
+                        _id: ride._id,
+                        status: 'ACCEPTED',
+                        journeyStatus: ride.creatorJourneyStatus || 'NOT_STARTED',
+                        completedAt: ride.creatorCompletedAt || null,
+                      }}
+                      rideStatus={ride.status}
+                      startEndpoint={`/rides/${ride._id}/start-journey`}
+                      completeEndpoint={`/rides/${ride._id}/complete-journey`}
+                      onError={setError}
+                      onSuccess={setSuccess}
+                      onUpdated={(_updatedReq, updatedRide) => {
+                        if (updatedRide) {
+                          setRide((prev) => ({ ...prev, ...updatedRide }));
+                        }
+                      }}
+                    />
+                  </div>
+
                   <div className="space-y-3 pt-1">
                     <Link
                       to={`/rides/${ride._id}/requests`}

@@ -7,6 +7,8 @@ const {
   getRideById,
   updateRide,
   cancelRide,
+  startCreatorJourney,
+  completeCreatorJourney,
 } = require('../controllers/rideController');
 const {
   createRequest,
@@ -92,6 +94,8 @@ router.patch(
 );
 
 router.patch('/:id/cancel', cancelRide);
+router.patch('/:id/start-journey', startCreatorJourney);
+router.patch('/:id/complete-journey', completeCreatorJourney);
 
 router.post(
   '/:rideId/requests',

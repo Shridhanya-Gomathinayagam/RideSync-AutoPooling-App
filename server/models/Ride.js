@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
 const RIDE_STATUSES = ['OPEN', 'FULL', 'CLOSED', 'CANCELLED', 'COMPLETED'];
+const JOURNEY_STATUSES = ['NOT_STARTED', 'IN_PROGRESS', 'COMPLETED'];
 
 const rideSchema = new mongoose.Schema(
   {
@@ -59,6 +60,19 @@ const rideSchema = new mongoose.Schema(
       type: String,
       trim: true,
       maxlength: [500, 'Notes cannot exceed 500 characters'],
+    },
+    creatorJourneyStatus: {
+      type: String,
+      enum: JOURNEY_STATUSES,
+      default: 'NOT_STARTED',
+    },
+    creatorStartedAt: {
+      type: Date,
+      default: null,
+    },
+    creatorCompletedAt: {
+      type: Date,
+      default: null,
     },
   },
   { timestamps: true }

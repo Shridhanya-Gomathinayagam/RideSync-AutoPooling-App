@@ -271,6 +271,109 @@ const cancelRide = async (req, res, next) => {
   }
 };
 
+const startCreatorJourney = async (req, res, next) => {
+  try {
+    const ride = await Ride.findById(req.params.id);
+    if (!ride) {
+      res.status(404);
+      return next(new Error('Ride not found'));
+    }
+
+    if (ride.createdBy.toString() !== req.user._id.toString()) {
+      res.status(403);
+      return next(new Error('Only the ride creator can start the host journey'));
+    }
+
+    if (['CANCELLED', 'COMPLETED'].includes(ride.status)) {
+      res.status(400);
+      return next(new Error(`Cannot start journey for a ${ride.status.toLowerCase()} ride`));
+    }
+
+    const updatedRide = await Ride.findOneAndUpdate(
+      {
+        _id: ride._id,
+        createdBy: req.user._id,
+        $or: [
+          { creatorJourneyStatus: 'NOT_STARTED' },
+          { creatorJourneyStatus: { $exists: false } },
+          { creatorJourneyStatus: null },
+        ],
+      },
+      { $set: { creatorJourneyStatus: 'IN_PROGRESS', creatorStartedAt: new Date() } },
+      { new: true }
+    ).populate('createdBy', 'name studentId');
+
+    if (!updatedRide) {
+      res.status(409);
+      return next(new Error('Host journey has already been started or completed'));
+    }
+
+    return res.status(200).json({ ride: formatRide(updatedRide) });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+const completeCreatorJourney = async (req, res, next) => {
+  try {
+    const ride = await Ride.findById(req.params.id);
+    if (!ride) {
+      res.status(404);
+      return next(new Error('Ride not found'));
+    }
+
+    if (ride.createdBy.toString() !== req.user._id.toString()) {
+      res.status(403);
+      return next(new Error('Only the ride creator can complete the host journey'));
+    }
+
+    if (ride.status === 'CANCELLED') {
+      res.status(400);
+      return next(new Error('Cannot complete journey for a cancelled ride'));
+    }
+
+    const updatedRide = await Ride.findOneAndUpdate(
+      {
+        _id: ride._id,
+        createdBy: req.user._id,
+        creatorJourneyStatus: 'IN_PROGRESS',
+      },
+      { $set: { creatorJourneyStatus: 'COMPLETED', creatorCompletedAt: new Date() } },
+      { new: true }
+    ).populate('createdBy', 'name studentId');
+
+    if (!updatedRide) {
+      if (ride.creatorJourneyStatus === 'COMPLETED') {
+        res.status(409);
+        return next(new Error('Host journey is already completed'));
+      }
+      res.status(400);
+      return next(new Error('Host journey must be started before it can be completed'));
+    }
+
+    // Complete overall ride if there are no incomplete accepted passengers
+    const remainingPassengers = await RideRequest.countDocuments({
+      rideId: ride._id,
+      status: 'ACCEPTED',
+      journeyStatus: { $ne: 'COMPLETED' },
+    });
+
+    let finalRide = updatedRide;
+    if (remainingPassengers === 0 && updatedRide.status !== 'COMPLETED') {
+      const completed = await Ride.findOneAndUpdate(
+        { _id: ride._id, status: { $nin: ['COMPLETED', 'CANCELLED'] } },
+        { $set: { status: 'COMPLETED' } },
+        { new: true }
+      ).populate('createdBy', 'name studentId');
+      if (completed) finalRide = completed;
+    }
+
+    return res.status(200).json({ ride: formatRide(finalRide) });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   createRide,
   getRides,
@@ -278,4 +381,6 @@ module.exports = {
   getRideById,
   updateRide,
   cancelRide,
+  startCreatorJourney,
+  completeCreatorJourney,
 };

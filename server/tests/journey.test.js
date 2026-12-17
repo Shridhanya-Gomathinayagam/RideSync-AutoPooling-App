@@ -290,4 +290,29 @@ describe('Individual Passenger Journey Tracking & Ride Completion', () => {
     expect(started.status).toBe(200);
     expect(started.body.request.journeyStatus).toBe('IN_PROGRESS');
   });
+
+  test('ride creator can start and complete their own host journey', async () => {
+    const creator = await registerUser(1);
+    const p1 = await registerUser(2);
+    const ride = await createRide(creator.token, 2);
+
+    // Non-creator cannot trigger creator journey endpoints
+    const forbidden = await request(app)
+      .patch(`/api/rides/${ride._id}/start-journey`)
+      .set('Authorization', `Bearer ${p1.token}`);
+    expect(forbidden.status).toBe(403);
+
+    const started = await request(app)
+      .patch(`/api/rides/${ride._id}/start-journey`)
+      .set('Authorization', `Bearer ${creator.token}`);
+    expect(started.status).toBe(200);
+    expect(started.body.ride.creatorJourneyStatus).toBe('IN_PROGRESS');
+
+    const completed = await request(app)
+      .patch(`/api/rides/${ride._id}/complete-journey`)
+      .set('Authorization', `Bearer ${creator.token}`);
+    expect(completed.status).toBe(200);
+    expect(completed.body.ride.creatorJourneyStatus).toBe('COMPLETED');
+    expect(completed.body.ride.status).toBe('COMPLETED');
+  });
 });

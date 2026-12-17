@@ -173,7 +173,7 @@ describe('Individual Passenger Journey Tracking UI', () => {
 
     expect(await screen.findByText('In Progress')).toBeInTheDocument();
     expect(screen.getByText('Journey Completed')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /start journey/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /start journey/i })).toBeInTheDocument();
   });
 
   it('displays journey controls for accepted requests on MyRequestsPage', async () => {

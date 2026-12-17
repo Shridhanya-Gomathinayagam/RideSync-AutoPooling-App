@@ -54,20 +54,24 @@ export default function MyRidesPage() {
     }
   };
 
-  const now = new Date();
   const activeRides = createdRides.filter(
-    (r) => !['CANCELLED', 'COMPLETED'].includes(r.status) && new Date(r.departureAt) >= now
+    (r) => !['CANCELLED', 'COMPLETED'].includes(r.status)
   );
-  const pastRides = createdRides.filter(
-    (r) => ['CANCELLED', 'COMPLETED'].includes(r.status) || new Date(r.departureAt) < now
+  const activeJoinedRides = joinedRides.filter(
+    (r) => !['CANCELLED', 'COMPLETED'].includes(r.status)
   );
+  const pastMap = new Map();
+  [...createdRides, ...joinedRides]
+    .filter((r) => ['CANCELLED', 'COMPLETED'].includes(r.status))
+    .forEach((r) => pastMap.set(r._id, r));
+  const pastRides = Array.from(pastMap.values());
 
   const displayed =
-    tab === 'active' ? activeRides : tab === 'joined' ? joinedRides : pastRides;
+    tab === 'active' ? activeRides : tab === 'joined' ? activeJoinedRides : pastRides;
 
   const tabs = [
     { id: 'active', label: `Created & Upcoming (${activeRides.length})` },
-    { id: 'joined', label: `Joined Rides (${joinedRides.length})` },
+    { id: 'joined', label: `Joined Rides (${activeJoinedRides.length})` },
     { id: 'past', label: `Past & Cancelled (${pastRides.length})` },
   ];
 

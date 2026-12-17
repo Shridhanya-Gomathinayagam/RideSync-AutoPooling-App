@@ -13,6 +13,8 @@ export const JOURNEY_LABELS = {
 export default function JourneyControls({
   request,
   rideStatus,
+  startEndpoint,
+  completeEndpoint,
   onUpdated,
   onError,
   onSuccess,
@@ -30,8 +32,14 @@ export default function JourneyControls({
     onError?.('');
     onSuccess?.('');
     try {
-      const res = await api.patch(`/ride-requests/${request._id}/start-journey`);
-      onUpdated?.(res.data.request, null);
+      const url = startEndpoint || `/ride-requests/${request._id}/start-journey`;
+      const res = await api.patch(url);
+      const updatedReq = res.data.request || {
+        ...request,
+        journeyStatus: res.data.ride?.creatorJourneyStatus || 'IN_PROGRESS',
+        startedAt: res.data.ride?.creatorStartedAt || new Date().toISOString(),
+      };
+      onUpdated?.(updatedReq, res.data.ride || null);
       onSuccess?.('Journey started! Safe travels.');
     } catch (err) {
       onError?.(err.response?.data?.message || 'Unable to start journey.');
@@ -45,9 +53,15 @@ export default function JourneyControls({
     onError?.('');
     onSuccess?.('');
     try {
-      const res = await api.patch(`/ride-requests/${request._id}/complete-journey`);
+      const url = completeEndpoint || `/ride-requests/${request._id}/complete-journey`;
+      const res = await api.patch(url);
       setConfirmOpen(false);
-      onUpdated?.(res.data.request, res.data.ride || null);
+      const updatedReq = res.data.request || {
+        ...request,
+        journeyStatus: res.data.ride?.creatorJourneyStatus || 'COMPLETED',
+        completedAt: res.data.ride?.creatorCompletedAt || new Date().toISOString(),
+      };
+      onUpdated?.(updatedReq, res.data.ride || null);
       onSuccess?.('Journey completed! Glad you arrived safely.');
     } catch (err) {
       setConfirmOpen(false);
