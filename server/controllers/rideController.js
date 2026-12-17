@@ -156,6 +156,9 @@ const getRideById = async (req, res, next) => {
       pickupLocation: p.pickupLocation,
       dropLocation: p.dropLocation,
       preferredBoardingAt: p.preferredBoardingAt,
+      journeyStatus: p.journeyStatus || 'NOT_STARTED',
+      startedAt: p.startedAt || null,
+      completedAt: p.completedAt || null,
     }));
 
     const myRequest = await RideRequest.findOne({

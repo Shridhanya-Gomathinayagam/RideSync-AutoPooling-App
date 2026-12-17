@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import StatusBadge from '../components/StatusBadge';
+import { JOURNEY_LABELS } from '../components/JourneyControls';
 import { COLORS, EmptyStateGraphic, RouteVisualizer } from '../components/BrandGraphics';
 import api from '../services/api';
 
@@ -200,10 +201,22 @@ export default function ManageRequestsPage() {
                             </div>
                           </div>
 
-                          <StatusBadge
-                            status={reqItem.status}
-                            label={REQUEST_LABELS[reqItem.status]}
-                          />
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <StatusBadge
+                              status={reqItem.status}
+                              label={REQUEST_LABELS[reqItem.status]}
+                            />
+                            {reqItem.status === 'ACCEPTED' && (
+                              <StatusBadge
+                                status={
+                                  (reqItem.journeyStatus || 'NOT_STARTED') === 'COMPLETED'
+                                    ? 'JOURNEY_COMPLETED'
+                                    : reqItem.journeyStatus || 'NOT_STARTED'
+                                }
+                                label={JOURNEY_LABELS[reqItem.journeyStatus || 'NOT_STARTED']}
+                              />
+                            )}
+                          </div>
                         </div>
 
                         <div className="p-3.5 rounded-2xl bg-[#F6F6F8] border border-[#C5C2B8] space-y-2">

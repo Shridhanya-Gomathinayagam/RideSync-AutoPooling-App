@@ -44,6 +44,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/rides', rideRoutes);
 app.use('/api/requests', requestRoutes);
+app.use('/api/ride-requests', requestRoutes);
 app.use('/api/notifications', notificationRoutes);
 
 app.use(notFound);

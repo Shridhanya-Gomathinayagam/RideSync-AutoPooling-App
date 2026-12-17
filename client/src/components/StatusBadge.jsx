@@ -7,6 +7,9 @@ const STATUS_BG = {
   CANCELLED: '#F4C3D4',
   REJECTED: '#F4C3D4',
   COMPLETED: '#A5D8FF',
+  NOT_STARTED: '#F6F6F8',
+  IN_PROGRESS: '#A5D8FF',
+  JOURNEY_COMPLETED: '#D6F56B',
 };
 
 export default function StatusBadge({ status, label }) {

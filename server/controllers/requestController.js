@@ -150,7 +150,7 @@ const acceptRequest = async (req, res, next) => {
     // Atomically transition PENDING -> ACCEPTED so concurrent calls cannot double-accept
     const claimedReq = await RideRequest.findOneAndUpdate(
       { _id: reqDoc._id, status: 'PENDING' },
-      { $set: { status: 'ACCEPTED' } },
+      { $set: { status: 'ACCEPTED', journeyStatus: 'NOT_STARTED' } },
       { new: true }
     );
 
@@ -297,6 +297,162 @@ const cancelRequest = async (req, res, next) => {
   }
 };
 
+const startJourney = async (req, res, next) => {
+  try {
+    const reqDoc = await RideRequest.findById(req.params.id);
+    if (!reqDoc) {
+      res.status(404);
+      return next(new Error('Join request not found'));
+    }
+
+    if (reqDoc.studentId.toString() !== req.user._id.toString()) {
+      res.status(403);
+      return next(new Error('Only the requesting student can start their journey'));
+    }
+
+    if (reqDoc.status !== 'ACCEPTED') {
+      res.status(400);
+      return next(new Error('Only accepted requests can start a journey'));
+    }
+
+    const ride = await Ride.findById(reqDoc.rideId);
+    if (!ride) {
+      res.status(404);
+      return next(new Error('Ride not found'));
+    }
+
+    if (['CANCELLED', 'COMPLETED'].includes(ride.status)) {
+      res.status(400);
+      return next(new Error(`Cannot start journey for a ${ride.status.toLowerCase()} ride`));
+    }
+
+    const updatedReq = await RideRequest.findOneAndUpdate(
+      {
+        _id: reqDoc._id,
+        studentId: req.user._id,
+        status: 'ACCEPTED',
+        $or: [
+          { journeyStatus: 'NOT_STARTED' },
+          { journeyStatus: { $exists: false } },
+          { journeyStatus: null },
+        ],
+      },
+      { $set: { journeyStatus: 'IN_PROGRESS', startedAt: new Date() } },
+      { new: true }
+    ).populate('studentId', 'name studentId');
+
+    if (!updatedReq) {
+      res.status(409);
+      return next(new Error('Journey has already been started or completed'));
+    }
+
+    return res.status(200).json({ request: updatedReq });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+const completeJourney = async (req, res, next) => {
+  try {
+    const reqDoc = await RideRequest.findById(req.params.id);
+    if (!reqDoc) {
+      res.status(404);
+      return next(new Error('Join request not found'));
+    }
+
+    if (reqDoc.studentId.toString() !== req.user._id.toString()) {
+      res.status(403);
+      return next(new Error('Only the requesting student can complete their journey'));
+    }
+
+    if (reqDoc.status !== 'ACCEPTED') {
+      res.status(400);
+      return next(new Error('Only accepted requests can complete a journey'));
+    }
+
+    const ride = await Ride.findById(reqDoc.rideId).populate('createdBy', 'name studentId');
+    if (!ride) {
+      res.status(404);
+      return next(new Error('Ride not found'));
+    }
+
+    if (ride.status === 'CANCELLED') {
+      res.status(400);
+      return next(new Error('Cannot complete journey for a cancelled ride'));
+    }
+
+    const completedAt = new Date();
+    const updatedReq = await RideRequest.findOneAndUpdate(
+      {
+        _id: reqDoc._id,
+        studentId: req.user._id,
+        status: 'ACCEPTED',
+        journeyStatus: 'IN_PROGRESS',
+      },
+      { $set: { journeyStatus: 'COMPLETED', completedAt } },
+      { new: true }
+    ).populate('studentId', 'name studentId');
+
+    if (!updatedReq) {
+      if (reqDoc.journeyStatus === 'COMPLETED') {
+        res.status(409);
+        return next(new Error('Journey is already completed'));
+      }
+      res.status(400);
+      return next(new Error('Journey must be started before it can be completed'));
+    }
+
+    await createNotification({
+      recipientId: ride.createdBy._id || ride.createdBy,
+      type: 'PASSENGER_JOURNEY_COMPLETED',
+      message: `${req.user.name} reached their destination for ${ride.pickupLocation} → ${ride.dropLocation}.`,
+      rideId: ride._id,
+      requestId: updatedReq._id,
+    });
+
+    const [acceptedCount, remainingCount] = await Promise.all([
+      RideRequest.countDocuments({ rideId: ride._id, status: 'ACCEPTED' }),
+      RideRequest.countDocuments({
+        rideId: ride._id,
+        status: 'ACCEPTED',
+        journeyStatus: { $ne: 'COMPLETED' },
+      }),
+    ]);
+
+    let finalRide = ride;
+    if (acceptedCount > 0 && remainingCount === 0) {
+      const completedRide = await Ride.findOneAndUpdate(
+        {
+          _id: ride._id,
+          status: { $nin: ['COMPLETED', 'CANCELLED'] },
+        },
+        { $set: { status: 'COMPLETED' } },
+        { new: true }
+      ).populate('createdBy', 'name studentId');
+
+      if (completedRide) {
+        finalRide = completedRide;
+        await createNotification({
+          recipientId: ride.createdBy._id || ride.createdBy,
+          type: 'RIDE_COMPLETED',
+          message: `All passengers have reached their destinations. Ride ${ride.pickupLocation} → ${ride.dropLocation} is now COMPLETED.`,
+          rideId: ride._id,
+        });
+      } else {
+        const refreshed = await Ride.findById(ride._id).populate('createdBy', 'name studentId');
+        if (refreshed) finalRide = refreshed;
+      }
+    }
+
+    return res.status(200).json({
+      request: updatedReq,
+      ride: formatRide(finalRide),
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 module.exports = {
   createRequest,
   getRideRequests,
@@ -304,4 +460,6 @@ module.exports = {
   acceptRequest,
   rejectRequest,
   cancelRequest,
+  startJourney,
+  completeJourney,
 };

@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 
 const REQUEST_STATUSES = ['PENDING', 'ACCEPTED', 'REJECTED', 'CANCELLED'];
+const JOURNEY_STATUSES = ['NOT_STARTED', 'IN_PROGRESS', 'COMPLETED'];
 
 const rideRequestSchema = new mongoose.Schema(
   {
@@ -39,6 +40,20 @@ const rideRequestSchema = new mongoose.Schema(
       enum: REQUEST_STATUSES,
       default: 'PENDING',
     },
+    journeyStatus: {
+      type: String,
+      required: true,
+      enum: JOURNEY_STATUSES,
+      default: 'NOT_STARTED',
+    },
+    startedAt: {
+      type: Date,
+      default: null,
+    },
+    completedAt: {
+      type: Date,
+      default: null,
+    },
   },
   { timestamps: true }
 );
@@ -56,3 +71,4 @@ rideRequestSchema.index({ studentId: 1, createdAt: -1 });
 
 module.exports = mongoose.model('RideRequest', rideRequestSchema);
 module.exports.REQUEST_STATUSES = REQUEST_STATUSES;
+module.exports.JOURNEY_STATUSES = JOURNEY_STATUSES;

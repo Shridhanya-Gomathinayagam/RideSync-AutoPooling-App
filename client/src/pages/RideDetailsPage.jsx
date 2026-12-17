@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import StatusBadge from '../components/StatusBadge';
+import JourneyControls, { JOURNEY_LABELS } from '../components/JourneyControls';
 import { COLORS, RouteVisualizer } from '../components/BrandGraphics';
 import { useAuth } from '../context/AuthContext';
 import api from '../services/api';
@@ -279,19 +280,40 @@ export default function RideDetailsPage() {
                     <span>Accepted Passengers ({ride.acceptedPassengers.length})</span>
                   </h2>
                   <div className="space-y-2.5">
-                    {ride.acceptedPassengers.map((p) => (
-                      <div
-                        key={p._id}
-                        className="p-3.5 rounded-2xl bg-[#F6F6F8] border-2 border-[#1A1A1A] flex flex-wrap items-center justify-between gap-2 text-sm"
-                      >
-                        <span className="font-extrabold text-[#1A1A1A]">
-                          {p.student?.name} ({p.student?.studentId})
-                        </span>
-                        <span className="text-xs font-bold text-[#7C5CFC]">
-                          {p.pickupLocation} → {p.dropLocation}
-                        </span>
-                      </div>
-                    ))}
+                    {ride.acceptedPassengers.map((p) => {
+                      const pJourney = p.journeyStatus || 'NOT_STARTED';
+                      const badgeStatus =
+                        pJourney === 'COMPLETED' ? 'JOURNEY_COMPLETED' : pJourney;
+                      return (
+                        <div
+                          key={p._id}
+                          className="p-3.5 rounded-2xl bg-[#F6F6F8] border-2 border-[#1A1A1A] flex flex-wrap items-center justify-between gap-2 text-sm"
+                        >
+                          <div>
+                            <span className="font-extrabold text-[#1A1A1A]">
+                              {p.student?.name} ({p.student?.studentId})
+                            </span>
+                            <p className="text-xs font-bold text-[#7C5CFC]">
+                              {p.pickupLocation} → {p.dropLocation}
+                            </p>
+                          </div>
+                          <div className="flex flex-col items-end gap-1">
+                            <StatusBadge
+                              status={badgeStatus}
+                              label={JOURNEY_LABELS[pJourney]}
+                            />
+                            {pJourney === 'COMPLETED' && p.completedAt && (
+                              <span className="text-[10px] font-bold text-[#1A1A1A]/60">
+                                {new Date(p.completedAt).toLocaleTimeString([], {
+                                  hour: '2-digit',
+                                  minute: '2-digit',
+                                })}
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -370,15 +392,49 @@ export default function RideDetailsPage() {
 
               {!isCreator && myRequest?.status === 'ACCEPTED' && (
                 <div
-                  style={{ backgroundColor: COLORS.neonLime }}
-                  className="rounded-3xl border-2 border-[#1A1A1A] p-6 shadow-[5px_5px_0px_#1A1A1A] space-y-1.5"
+                  style={{ backgroundColor: COLORS.pureWhite }}
+                  className="rounded-3xl border-2 border-[#1A1A1A] p-6 shadow-[5px_5px_0px_#1A1A1A] space-y-4"
                 >
-                  <div className="font-extrabold text-lg text-[#1A1A1A]">
-                    You are confirmed on this ride!
+                  <div>
+                    <span
+                      style={{ backgroundColor: COLORS.neonLime }}
+                      className="inline-block px-3 py-1 rounded-full text-xs font-extrabold border border-[#1A1A1A] mb-2"
+                    >
+                      Confirmed Passenger
+                    </span>
+                    <div className="font-extrabold text-lg text-[#1A1A1A]">
+                      You are confirmed on this ride!
+                    </div>
+                    <p className="text-xs font-semibold text-[#1A1A1A]/75 mt-1">
+                      Your stops: {myRequest.pickupLocation} → {myRequest.dropLocation}
+                    </p>
                   </div>
-                  <p className="text-xs font-semibold text-[#1A1A1A]/85">
-                    Your stops: {myRequest.pickupLocation} → {myRequest.dropLocation}
-                  </p>
+
+                  <JourneyControls
+                    request={myRequest}
+                    rideStatus={ride.status}
+                    onError={setError}
+                    onSuccess={setSuccess}
+                    onUpdated={(updatedReq, updatedRide) => {
+                      setMyRequest(updatedReq);
+                      setRide((prev) => {
+                        const base = updatedRide ? { ...prev, ...updatedRide } : { ...prev };
+                        if (base.acceptedPassengers) {
+                          base.acceptedPassengers = base.acceptedPassengers.map((p) =>
+                            p._id === updatedReq._id
+                              ? {
+                                  ...p,
+                                  journeyStatus: updatedReq.journeyStatus,
+                                  startedAt: updatedReq.startedAt,
+                                  completedAt: updatedReq.completedAt,
+                                }
+                              : p
+                          );
+                        }
+                        return base;
+                      });
+                    }}
+                  />
                 </div>
               )}
 

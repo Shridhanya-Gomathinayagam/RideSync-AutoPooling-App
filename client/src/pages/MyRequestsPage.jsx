@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import StatusBadge from '../components/StatusBadge';
+import JourneyControls from '../components/JourneyControls';
 import { COLORS, EmptyStateGraphic } from '../components/BrandGraphics';
 import api from '../services/api';
 
@@ -203,6 +204,32 @@ export default function MyRequestsPage() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                      {reqItem.status === 'ACCEPTED' && (
+                        <JourneyControls
+                          request={reqItem}
+                          rideStatus={ride?.status}
+                          onError={setError}
+                          onSuccess={setFeedback}
+                          onUpdated={(updatedReq, updatedRide) => {
+                            setRequests((prev) =>
+                              prev.map((r) =>
+                                r._id === updatedReq._id
+                                  ? {
+                                      ...r,
+                                      journeyStatus: updatedReq.journeyStatus,
+                                      startedAt: updatedReq.startedAt,
+                                      completedAt: updatedReq.completedAt,
+                                      ...(updatedRide && r.rideId
+                                        ? { rideId: { ...r.rideId, ...updatedRide } }
+                                        : {}),
+                                    }
+                                  : r
+                              )
+                            );
+                          }}
+                        />
+                      )}
+
                       {ride && (
                         <Link
                           to={`/rides/${ride._id}`}
