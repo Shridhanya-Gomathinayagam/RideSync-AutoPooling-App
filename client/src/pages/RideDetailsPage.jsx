@@ -152,7 +152,7 @@ export default function RideDetailsPage() {
   return (
     <div className="min-h-screen bg-[#F6F6F8]">
       <Navbar />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
@@ -197,9 +197,9 @@ export default function RideDetailsPage() {
         )}
 
         {!loading && ride && (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <div className="lg:col-span-7 space-y-6">
-              <div className="bg-white rounded-3xl border-2 border-[#1A1A1A] p-6 sm:p-8 shadow-[5px_5px_0px_#1A1A1A] space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="bg-white rounded-3xl border-2 border-[#1A1A1A] p-4 sm:p-6 shadow-[4px_4px_0px_#1A1A1A] space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <span className="px-3 py-1 rounded-xl text-xs font-extrabold bg-[#1A1A1A] text-white font-mono">
@@ -216,7 +216,7 @@ export default function RideDetailsPage() {
                 </div>
 
                 <div
-                  className="rounded-2xl border-2 border-[#1A1A1A] p-5 text-white"
+                  className="rounded-2xl border-2 border-[#1A1A1A] p-3.5 text-white"
                   style={{ backgroundColor: COLORS.deepIndigo }}
                 >
                   <RouteVisualizer
@@ -226,8 +226,8 @@ export default function RideDetailsPage() {
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="p-4 rounded-2xl bg-[#F6F6F8] border border-[#C5C2B8]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="p-3 rounded-2xl bg-[#F6F6F8] border border-[#C5C2B8]">
                     <p className="text-[11px] font-extrabold uppercase text-[#1A1A1A]/60">
                       Departure Date & Time
                     </p>
@@ -319,9 +319,9 @@ export default function RideDetailsPage() {
               )}
             </div>
 
-            <div className="lg:col-span-5 space-y-6">
+            <div className="lg:col-span-5 space-y-4">
               {isCreator && (
-                <div className="bg-white rounded-3xl border-2 border-[#1A1A1A] p-6 shadow-[5px_5px_0px_#1A1A1A] space-y-4">
+                <div className="bg-white rounded-3xl border-2 border-[#1A1A1A] p-5 shadow-[4px_4px_0px_#1A1A1A] space-y-3">
                   <span
                     style={{ backgroundColor: COLORS.skyBlue }}
                     className="inline-block px-3 py-1 rounded-full text-xs font-extrabold border border-[#1A1A1A]"

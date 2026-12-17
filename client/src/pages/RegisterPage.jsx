@@ -85,26 +85,26 @@ export default function RegisterPage() {
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12">
       <div
-        className="lg:col-span-5 p-8 sm:p-12 flex flex-col justify-between text-white"
+        className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between text-white"
         style={{ backgroundColor: COLORS.deepIndigo }}
       >
         <BrandLogo darkText={false} />
 
-        <div className="my-8">
+        <div className="my-4">
           <span
-            className="inline-block px-3 py-1 rounded-full text-xs font-extrabold text-[#1A1A1A] mb-4 border-2 border-[#1A1A1A]"
+            className="inline-block px-3 py-1 rounded-full text-xs font-extrabold text-[#1A1A1A] mb-3 border-2 border-[#1A1A1A]"
             style={{ backgroundColor: COLORS.warmYellow }}
           >
             100% Campus Verified
           </span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight mb-4">
+          <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight mb-3">
             Hop In With Your Batchmates.
           </h1>
-          <p className="text-sm sm:text-base text-white/80 leading-relaxed mb-6">
+          <p className="text-sm text-white/80 leading-relaxed mb-4">
             One account unlocks instant ride discovery, real-time fare splitting, and live seat
             coordination across your campus gates.
           </p>
-          <AutoRickshawIllustration className="w-full max-w-sm mx-auto h-auto" variant="hero" />
+          <AutoRickshawIllustration className="w-full max-w-xs mx-auto h-auto" variant="hero" />
         </div>
 
         <p className="text-xs text-white/65 border-t border-white/15 pt-4">
@@ -112,9 +112,9 @@ export default function RegisterPage() {
         </p>
       </div>
 
-      <div className="lg:col-span-7 bg-white flex items-center justify-center p-6 sm:p-12">
+      <div className="lg:col-span-7 bg-white flex items-center justify-center p-6 sm:p-8">
         <div className="w-full max-w-xl">
-          <div className="mb-6">
+          <div className="mb-4">
             <span
               className="inline-block px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider mb-2 border border-[#1A1A1A]"
               style={{ backgroundColor: COLORS.pastelPink }}

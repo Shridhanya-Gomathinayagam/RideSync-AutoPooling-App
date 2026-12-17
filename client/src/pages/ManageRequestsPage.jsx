@@ -78,7 +78,7 @@ export default function ManageRequestsPage() {
   return (
     <div className="min-h-screen bg-[#F6F6F8]">
       <Navbar />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5 space-y-4">
         <Link
           to={`/rides/${id}`}
           className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#7C5CFC] hover:underline"

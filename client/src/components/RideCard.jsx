@@ -9,9 +9,9 @@ export default function RideCard({ ride, currentUserId, onCancel, cancellingId }
   const canModify = isCreator && !['CANCELLED', 'COMPLETED'].includes(ride.status);
 
   return (
-    <article className="bg-white rounded-3xl border-2 border-[#1A1A1A] p-5 sm:p-6 shadow-[4px_4px_0px_#1A1A1A] hover:shadow-[6px_6px_0px_#7C5CFC] transition-all flex flex-col justify-between gap-4">
+    <article className="bg-white rounded-3xl border-2 border-[#1A1A1A] p-4 sm:p-5 shadow-[4px_4px_0px_#1A1A1A] hover:shadow-[6px_6px_0px_#7C5CFC] transition-all flex flex-col justify-between gap-3">
       <div>
-        <div className="flex items-center justify-between gap-2 mb-4">
+        <div className="flex items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-[#1A1A1A] text-white font-mono">
               #{ride._id?.slice(-6).toUpperCase()}
@@ -28,7 +28,7 @@ export default function RideCard({ ride, currentUserId, onCancel, cancellingId }
           <StatusBadge status={ride.status} />
         </div>
 
-        <div className="bg-[#F6F6F8] rounded-2xl border border-[#C5C2B8] p-3.5 mb-4">
+        <div className="bg-[#F6F6F8] rounded-2xl border border-[#C5C2B8] p-3 mb-3">
           <RouteVisualizer
             pickup={ride.pickupLocation}
             destination={ride.dropLocation}
@@ -36,7 +36,7 @@ export default function RideCard({ ride, currentUserId, onCancel, cancellingId }
           />
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3 text-xs">
           <div className="flex items-center gap-2 bg-[#F6F6F8] px-3 py-2 rounded-xl">
             <Calendar className="w-4 h-4 text-[#7C5CFC] shrink-0" />
             <div>

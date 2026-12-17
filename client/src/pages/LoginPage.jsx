@@ -69,33 +69,33 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12">
       <div
-        className="lg:col-span-6 p-8 sm:p-12 lg:p-16 flex flex-col justify-between text-white relative overflow-hidden"
+        className="lg:col-span-6 p-6 sm:p-8 lg:p-10 flex flex-col justify-between text-white relative overflow-hidden"
         style={{ backgroundColor: COLORS.deepIndigo }}
       >
         <div className="relative z-10">
           <BrandLogo darkText={false} />
         </div>
 
-        <div className="my-10 relative z-10">
+        <div className="my-5 relative z-10">
           <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold text-[#1A1A1A] mb-6 border-2 border-[#1A1A1A]"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-extrabold text-[#1A1A1A] mb-4 border-2 border-[#1A1A1A]"
             style={{ backgroundColor: COLORS.neonLime }}
           >
             <Sparkles className="w-3.5 h-3.5" />
             Built Exclusively for College Campuses
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12] mb-5">
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.12] mb-3">
             Split the Meter,{' '}
             <span style={{ color: COLORS.neonLime }}>Own the Commute.</span>
           </h1>
-          <p className="text-base sm:text-lg text-white/80 max-w-lg leading-relaxed">
+          <p className="text-sm sm:text-base text-white/80 max-w-lg leading-relaxed">
             Heading to the railway station, airport, or weekend hangout? Match with verified campus
             peers going your way and split the auto fare.
           </p>
 
-          <div className="mt-8 flex justify-center lg:justify-start">
-            <AutoRickshawIllustration className="w-full max-w-md h-auto" variant="hero" />
+          <div className="mt-5 flex justify-center lg:justify-start">
+            <AutoRickshawIllustration className="w-full max-w-xs h-auto" variant="hero" />
           </div>
         </div>
 
@@ -112,9 +112,9 @@ export default function LoginPage() {
         </div>
       </div>
 
-      <div className="lg:col-span-6 bg-white flex items-center justify-center p-6 sm:p-12 lg:p-16">
+      <div className="lg:col-span-6 bg-white flex items-center justify-center p-6 sm:p-8 lg:p-10">
         <div className="w-full max-w-md">
-          <div className="mb-8">
+          <div className="mb-5">
             <span
               className="inline-block px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider mb-3 border border-[#1A1A1A]"
               style={{ backgroundColor: COLORS.skyBlue }}

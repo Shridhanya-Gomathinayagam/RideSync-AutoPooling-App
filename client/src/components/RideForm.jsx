@@ -110,11 +110,11 @@ export default function RideForm({
   const estPerPerson = bookedSeats > 0 ? (fareNum / bookedSeats).toFixed(2) : '0.00';
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="lg:col-span-7 bg-white rounded-3xl border-2 border-[#1A1A1A] p-6 sm:p-8 shadow-[4px_4px_0px_#1A1A1A] space-y-5"
+        className="lg:col-span-7 bg-white rounded-3xl border-2 border-[#1A1A1A] p-4 sm:p-6 shadow-[4px_4px_0px_#1A1A1A] space-y-3.5"
       >
         {apiError && (
           <div
@@ -126,7 +126,7 @@ export default function RideForm({
           </div>
         )}
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label htmlFor="pickupLocation" className="block text-xs font-extrabold uppercase mb-1.5">
               Main Pickup Location
@@ -296,7 +296,7 @@ export default function RideForm({
           <textarea
             id="notes"
             name="notes"
-            rows={3}
+            rows={2}
             maxLength={500}
             value={form.notes}
             onChange={handleChange}
